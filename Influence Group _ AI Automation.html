@@ -1,0 +1,3167 @@
+<!DOCTYPE html>
+<!-- saved from url=(0039)https://merry-dodol-08ae47.netlify.app/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expert Influence Group | AI Automation Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./Influence Group _ AI Automation_files/css2" rel="stylesheet">
+  <style>
+    /* ─── RESET & BASE ──────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-primary: #050816;
+      --bg-secondary: #0a0f2c;
+      --accent: #00ffae;
+      --accent-cyan: #00e5ff;
+      --accent-dim: rgba(0,255,174,0.15);
+      --glass-bg: rgba(255,255,255,0.04);
+      --glass-border: rgba(0,255,174,0.15);
+      --glass-border-light: rgba(255,255,255,0.07);
+      --text-primary: #f0f4ff;
+      --text-secondary: #8892b0;
+      --text-muted: #4a5568;
+      --glow: 0 0 30px rgba(0,255,174,0.3);
+      --glow-sm: 0 0 15px rgba(0,255,174,0.2)
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    ::selection { background: rgba(0,255,174,0.3); color: #fff; }
+
+    /* ─── SCROLLBAR ─────────────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+    /* ─── UTILITY ───────────────────────────────────────────────────────── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .accent { color: var(--accent); }
+    .section-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--glass-border);
+      background: var(--accent-dim);
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 56px;
+    }
+    .text-center { text-align: center; }
+
+    /* ─── GLASS CARD ────────────────────────────────────────────────────── */
+    .glass {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border-light);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 20px;
+    }
+    .glass-accent {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 20px;
+    }
+
+    /* ─── BUTTONS ───────────────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #00ffae, #00c97a);
+      color: #050816;
+      box-shadow: 0 0 30px rgba(0,255,174,0.4), 0 4px 20px rgba(0,0,0,0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 50px rgba(0,255,174,0.6), 0 8px 30px rgba(0,0,0,0.4);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+      box-shadow: var(--glow-sm);
+    }
+    .btn-secondary:hover {
+      background: var(--accent-dim);
+      transform: translateY(-2px);
+      box-shadow: var(--glow);
+    }
+    .btn-sm { padding: 10px 24px; font-size: 14px; }
+
+    /* ─── NAVBAR ────────────────────────────────────────────────────────── */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 20px 0;
+      transition: all 0.3s ease;
+    }
+    #navbar.scrolled {
+      background: rgba(5,8,22,0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border-light);
+      padding: 14px 0;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(0,255,174,0.3);
+    }
+    .nav-logo-icon img { width: 44px; height: 44px; object-fit: cover; border-radius: 10px; }
+    .nav-logo-text {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+    .nav-logo-text span { display: block; font-size: 10px; font-weight: 400; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; }
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-menu a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-menu a:hover { color: var(--accent); }
+    .nav-cta { display: flex; align-items: center; gap: 16px; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { width: 24px; height: 2px; background: var(--text-primary); border-radius: 2px; transition: all 0.3s; }
+
+    /* ─── MOBILE NAV ────────────────────────────────────────────────────── */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(5,8,22,0.97);
+      backdrop-filter: blur(20px);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+    }
+    .mobile-menu.active { display: flex; }
+    .mobile-menu a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 24px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--accent); }
+    .mobile-close {
+      position: absolute;
+      top: 24px; right: 24px;
+      font-size: 28px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    /* ─── HERO ──────────────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 120px 0 80px;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,255,174,0.08) 0%, transparent 70%),
+                  radial-gradient(ellipse 60% 50% at 80% 50%, rgba(0,229,255,0.05) 0%, transparent 70%),
+                  linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    }
+    /* Grid pattern */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,255,174,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,174,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+    }
+    .hero-content { position: relative; z-index: 2; text-align: center; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,255,174,0.08);
+      border: 1px solid rgba(0,255,174,0.25);
+      border-radius: 50px;
+      padding: 8px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 32px;
+      animation: pulse-badge 3s ease-in-out infinite;
+    }
+    .badge-dot {
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent);
+      animation: blink 1.5s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    @keyframes pulse-badge { 0%,100%{box-shadow:0 0 0 0 rgba(0,255,174,0.2)} 50%{box-shadow:0 0 0 8px rgba(0,255,174,0)} }
+    .hero-title {
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      letter-spacing: -1px;
+    }
+    .hero-title .highlight {
+      color: var(--accent);
+      text-shadow: 0 0 40px rgba(0,255,174,0.5);
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--text-secondary);
+      max-width: 640px;
+      margin: 0 auto 44px;
+      line-height: 1.7;
+    }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      justify-content: center;
+      margin-top: 72px;
+      flex-wrap: wrap;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-shadow: 0 0 20px rgba(0,255,174,0.4);
+    }
+    .stat-label { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+    /* PARTICLES */
+    #particles-canvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ─── SECTIONS SHARED ───────────────────────────────────────────────── */
+    section { padding: 100px 0; position: relative; }
+
+    /* ─── SERVICES ──────────────────────────────────────────────────────── */
+    #services { background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .service-card {
+      padding: 32px;
+      border-radius: 20px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border-light);
+      transition: all 0.35s ease;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.35s;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--glass-border);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5), var(--glow-sm);
+    }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, rgba(0,255,174,0.15), rgba(0,229,255,0.05));
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+    .service-title { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+    .service-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+    /* ─── VALUE SECTION ─────────────────────────────────────────────────── */
+    #value { background: var(--bg-primary); }
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+    .value-card {
+      padding: 40px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(0,255,174,0.04), rgba(0,229,255,0.02));
+      border: 1px solid var(--glass-border);
+      transition: all 0.3s ease;
+    }
+    .value-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), var(--glow-sm);
+    }
+    .value-icon { font-size: 36px; margin-bottom: 16px; }
+    .value-title { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+    .value-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+    /* ─── CASE STUDY ────────────────────────────────────────────────────── */
+    #case-study {
+      background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    }
+    .case-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 56px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .case-wrapper::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(0,255,174,0.08), transparent 70%);
+      pointer-events: none;
+    }
+    .case-headline {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+    .stars { font-size: 22px; margin-bottom: 12px; text-align: center; color: #f5c518; letter-spacing: 4px; }
+    .case-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .case-col { padding: 28px; border-radius: 16px; }
+    .case-col-before { background: rgba(255,50,50,0.05); border: 1px solid rgba(255,50,50,0.15); }
+    .case-col-after { background: rgba(0,255,174,0.04); border: 1px solid var(--glass-border); }
+    .case-col-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .case-col-before .case-col-title { color: #ff5555; }
+    .case-col-after .case-col-title { color: var(--accent); }
+    .case-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .case-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    .case-list li .icon { flex-shrink: 0; font-size: 16px; margin-top: 1px; }
+
+    /* ─── ABOUT / FOUNDER ───────────────────────────────────────────────── */
+    #about { background: var(--bg-secondary); }
+    .founder-card {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 56px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .founder-card::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: -100px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(0,229,255,0.06), transparent 70%);
+      pointer-events: none;
+    }
+    .founder-avatar {
+      width: 80px; height: 80px;
+      background: linear-gradient(135deg, #00ffae, #00c97a);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 800;
+      color: #050816;
+      margin-bottom: 24px;
+      box-shadow: 0 0 30px rgba(0,255,174,0.4);
+    }
+    .founder-name { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
+    .founder-role { font-size: 14px; color: var(--accent); font-weight: 600; letter-spacing: 1px; margin-bottom: 24px; }
+    .founder-bio { font-size: 15px; color: var(--text-secondary); line-height: 1.8; margin-bottom: 28px; }
+    .founder-meta { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+    .founder-meta-item { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--text-secondary); }
+    .founder-meta-item .icon { color: var(--accent); flex-shrink: 0; font-size: 16px; margin-top: 1px; }
+    .founder-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tag {
+      padding: 6px 16px;
+      background: var(--accent-dim);
+      border: 1px solid var(--glass-border);
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* ─── OFFER SECTION ─────────────────────────────────────────────────── */
+    #offer {
+      background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+      text-align: center;
+    }
+    .offer-wrapper {
+      padding: 80px 48px;
+      background: linear-gradient(135deg, rgba(0,255,174,0.04), rgba(0,229,255,0.02));
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .offer-wrapper::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 50% 0%, rgba(0,255,174,0.06), transparent);
+      pointer-events: none;
+    }
+    .offer-title {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .offer-sub { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 40px; max-width: 560px; margin-left: auto; margin-right: auto; }
+
+    /* ─── CONTACT ───────────────────────────────────────────────────────── */
+    #contact { background: var(--bg-primary); text-align: center; }
+    .contact-wrapper {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 64px 48px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+    }
+    .contact-text {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin-bottom: 36px;
+      line-height: 1.8;
+    }
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 32px;
+      text-align: left;
+    }
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    .contact-detail .icon { color: var(--accent); font-size: 18px; }
+
+    /* ─── FOOTER ────────────────────────────────────────────────────────── */
+    footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--glass-border-light);
+      padding: 64px 0 32px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 56px;
+    }
+    .footer-brand p { font-size: 14px; color: var(--text-muted); margin-top: 16px; line-height: 1.7; }
+    .footer-col h4 { font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text-primary); margin-bottom: 20px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-links a { font-size: 14px; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--accent); }
+    .social-links { display: flex; gap: 12px; }
+    .social-link {
+      width: 40px; height: 40px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border-light);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 18px;
+      transition: all 0.3s;
+    }
+    .social-link:hover { border-color: var(--accent); color: var(--accent); box-shadow: var(--glow-sm); }
+    .footer-bottom {
+      border-top: 1px solid var(--glass-border-light);
+      padding-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p { font-size: 13px; color: var(--text-muted); }
+
+    /* ─── WHATSAPP BUTTON ───────────────────────────────────────────────── */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      width: 60px;
+      height: 60px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 0 rgba(37,211,102,0.4);
+      animation: whatsapp-pulse 2.5s ease-in-out infinite;
+      z-index: 999;
+      text-decoration: none;
+      transition: transform 0.3s;
+    }
+    .whatsapp-btn:hover { transform: scale(1.1); }
+    .whatsapp-btn svg { width: 30px; height: 30px; fill: white; }
+    @keyframes whatsapp-pulse {
+      0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); }
+      70% { box-shadow: 0 0 0 16px rgba(37,211,102,0); }
+      100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+    }
+
+    /* ─── GLOW DIVIDER ──────────────────────────────────────────────────── */
+    .glow-divider {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      margin: 0 auto 24px;
+    }
+
+    /* ─── ANIMATIONS ────────────────────────────────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-up-delay-1 { transition-delay: 0.1s; }
+    .fade-up-delay-2 { transition-delay: 0.2s; }
+    .fade-up-delay-3 { transition-delay: 0.3s; }
+    .fade-up-delay-4 { transition-delay: 0.4s; }
+
+    /* ─── RESPONSIVE ────────────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 768px) {
+      .nav-menu, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .hero-title { font-size: 2.6rem; }
+      .value-grid { grid-template-columns: 1fr; }
+      .case-cols { grid-template-columns: 1fr; }
+      .case-wrapper { padding: 32px 24px; }
+      .founder-card { padding: 36px 24px; }
+      .offer-wrapper { padding: 48px 24px; }
+      .contact-wrapper { padding: 40px 24px; }
+      .hero-stats { gap: 28px; }
+    }
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      section { padding: 72px 0; }
+    }
+
+    /* ─── NUMBER COUNTER ─────────────────────────────────────────────────── */
+    .counter { display: inline-block; }
+
+    /* ─── BOOKING SECTION ───────────────────────────────────────────────── */
+    #booking { background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%); }
+    .booking-wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .booking-intro {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .booking-intro p {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+    .cal-embed-container {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      overflow: hidden;
+      padding: 8px;
+      box-shadow: 0 20px 80px rgba(0,0,0,0.5), 0 0 40px rgba(0,255,174,0.06);
+      min-height: 700px;
+      position: relative;
+    }
+    .cal-embed-container iframe {
+      width: 100%;
+      height: 700px;
+      border: none;
+      border-radius: 18px;
+      display: block;
+    }
+    .cal-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 500px;
+      gap: 20px;
+      text-align: center;
+      padding: 48px;
+    }
+    .cal-placeholder-icon { font-size: 56px; }
+    .cal-placeholder h3 { font-size: 22px; font-weight: 700; }
+    .cal-placeholder p { font-size: 14px; color: var(--text-secondary); max-width: 440px; line-height: 1.7; }
+    .cal-placeholder code {
+      background: rgba(0,255,174,0.08);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      padding: 12px 20px;
+      font-size: 13px;
+      color: var(--accent);
+      font-family: monospace;
+      display: block;
+      margin-top: 8px;
+      word-break: break-all;
+    }
+    @media (max-width: 768px) {
+      .cal-embed-container iframe { height: 580px; }
+      .cal-embed-container { min-height: 600px; }
+    }
+
+    /* ─── PRICING SECTION ───────────────────────────────────────────────── */
+    #pricing { background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%); }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .pricing-card {
+      padding: 40px 32px;
+      border-radius: 24px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border-light);
+      position: relative;
+      transition: all 0.35s ease;
+      overflow: hidden;
+    }
+    .pricing-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.35s;
+    }
+    .pricing-card:hover { transform: translateY(-8px); box-shadow: 0 30px 80px rgba(0,0,0,0.5), var(--glow-sm); }
+    .pricing-card:hover::before { opacity: 1; }
+    .pricing-card.featured {
+      border-color: var(--glass-border);
+      background: linear-gradient(135deg, rgba(0,255,174,0.06), rgba(0,229,255,0.02));
+      transform: scale(1.04);
+      box-shadow: 0 20px 80px rgba(0,0,0,0.4), 0 0 40px rgba(0,255,174,0.1);
+    }
+    .pricing-card.featured::before { opacity: 1; }
+    .pricing-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #00ffae, #00c97a);
+      color: #050816;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+    }
+    .pricing-name { font-size: 13px; font-weight: 600; color: var(--text-secondary); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
+    .pricing-price { font-size: 3rem; font-weight: 900; margin-bottom: 4px; line-height: 1; }
+    .pricing-price span { font-size: 1rem; font-weight: 400; color: var(--text-secondary); }
+    .pricing-desc { font-size: 13px; color: var(--text-secondary); margin-bottom: 28px; line-height: 1.6; }
+    .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+    .pricing-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--text-secondary); }
+    .pricing-features li .check { color: var(--accent); flex-shrink: 0; font-size: 16px; }
+    .payment-methods { display: flex; flex-direction: column; gap: 10px; }
+    .pay-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+    .pay-btn-stripe {
+      background: linear-gradient(135deg, #635bff, #4f46e5);
+      color: white;
+      box-shadow: 0 4px 20px rgba(99,91,255,0.3);
+    }
+    .pay-btn-stripe:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(99,91,255,0.5); }
+    .pay-btn-paypal {
+      background: linear-gradient(135deg, #003087, #009cde);
+      color: white;
+      box-shadow: 0 4px 20px rgba(0,156,222,0.3);
+    }
+    .pay-btn-paypal:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,156,222,0.5); }
+    .pay-btn-crypto {
+      background: linear-gradient(135deg, #f7931a, #e8821a);
+      color: white;
+      box-shadow: 0 4px 20px rgba(247,147,26,0.3);
+    }
+    .pay-btn-crypto:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(247,147,26,0.5); }
+    .pay-divider { text-align: center; font-size: 11px; color: var(--text-muted); position: relative; margin: 4px 0; }
+    .crypto-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+    .crypto-modal-overlay.active { display: flex; }
+    .crypto-modal {
+      background: var(--bg-secondary);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 40px;
+      max-width: 480px;
+      width: 90%;
+      position: relative;
+    }
+    .crypto-modal h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+    .crypto-modal p { font-size: 13px; color: var(--text-secondary); margin-bottom: 28px; }
+    .crypto-option { margin-bottom: 20px; }
+    .crypto-label { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; }
+    .crypto-address {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid var(--glass-border-light);
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+    .crypto-address code { font-size: 11px; color: var(--accent); font-family: monospace; flex: 1; word-break: break-all; }
+    .copy-btn {
+      background: var(--accent-dim);
+      border: 1px solid var(--glass-border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11px;
+      color: var(--accent);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .copy-btn:hover { background: rgba(0,255,174,0.25); }
+    .modal-close-btn {
+      position: absolute;
+      top: 16px; right: 20px;
+      font-size: 22px;
+      color: var(--text-muted);
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+    }
+    @media (max-width: 900px) { .pricing-grid { grid-template-columns: 1fr; } .pricing-card.featured { transform: scale(1); } }
+
+    /* ─── AI CHATBOT WIDGET ─────────────────────────────────────────────── */
+    #ai-chat-btn {
+      position: fixed;
+      bottom: 32px;
+      right: 104px;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #00ffae, #00c97a);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 0 0 rgba(0,255,174,0.4);
+      animation: chat-pulse 3s ease-in-out infinite;
+      z-index: 998;
+      border: none;
+      transition: transform 0.3s;
+    }
+    #ai-chat-btn:hover { transform: scale(1.1); }
+    #ai-chat-btn svg { width: 26px; height: 26px; fill: #050816; }
+    @keyframes chat-pulse {
+      0% { box-shadow: 0 0 0 0 rgba(0,255,174,0.5); }
+      70% { box-shadow: 0 0 0 14px rgba(0,255,174,0); }
+      100% { box-shadow: 0 0 0 0 rgba(0,255,174,0); }
+    }
+    .chat-notification {
+      position: absolute;
+      top: -4px; right: -4px;
+      width: 18px; height: 18px;
+      background: #ff4757;
+      border-radius: 50%;
+      font-size: 10px;
+      font-weight: 700;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--bg-primary);
+    }
+    #ai-chat-window {
+      position: fixed;
+      bottom: 108px;
+      right: 32px;
+      width: 370px;
+      height: 520px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      z-index: 997;
+      overflow: hidden;
+      box-shadow: 0 20px 80px rgba(0,0,0,0.6), 0 0 40px rgba(0,255,174,0.08);
+      transform: scale(0.9) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    #ai-chat-window.open {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+      pointer-events: all;
+    }
+    .chat-header {
+      padding: 18px 20px;
+      background: linear-gradient(135deg, rgba(0,255,174,0.08), rgba(0,229,255,0.04));
+      border-bottom: 1px solid var(--glass-border-light);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .chat-avatar {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, #00ffae, #00c97a);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      box-shadow: 0 0 15px rgba(0,255,174,0.4);
+    }
+    .chat-header-info { flex: 1; }
+    .chat-header-name { font-size: 14px; font-weight: 700; }
+    .chat-header-status { font-size: 11px; color: var(--accent); display: flex; align-items: center; gap: 5px; }
+    .status-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: blink 1.5s infinite; }
+    .chat-close { background: none; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer; padding: 4px; transition: color 0.2s; }
+    .chat-close:hover { color: var(--text-primary); }
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--glass-border) transparent;
+    }
+    .chat-msg { display: flex; gap: 8px; align-items: flex-end; }
+    .chat-msg.user { flex-direction: row-reverse; }
+    .msg-avatar { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+    .chat-msg.bot .msg-avatar { background: linear-gradient(135deg, #00ffae, #00c97a); }
+    .chat-msg.user .msg-avatar { background: linear-gradient(135deg, #635bff, #4f46e5); }
+    .msg-bubble {
+      max-width: 78%;
+      padding: 10px 14px;
+      border-radius: 18px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .chat-msg.bot .msg-bubble {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--glass-border-light);
+      color: var(--text-primary);
+      border-bottom-left-radius: 4px;
+    }
+    .chat-msg.user .msg-bubble {
+      background: linear-gradient(135deg, rgba(0,255,174,0.2), rgba(0,229,255,0.1));
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      border-bottom-right-radius: 4px;
+    }
+    .chat-typing { display: flex; gap: 4px; align-items: center; padding: 10px 14px; }
+    .chat-typing span { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; animation: typing-dot 1.2s infinite; }
+    .chat-typing span:nth-child(2) { animation-delay: 0.2s; }
+    .chat-typing span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes typing-dot { 0%,60%,100%{transform:translateY(0);opacity:0.4} 30%{transform:translateY(-6px);opacity:1} }
+    .chat-quick-replies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 0 16px 12px;
+    }
+    .quick-reply {
+      background: var(--accent-dim);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 12px;
+      color: var(--accent);
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .quick-reply:hover { background: rgba(0,255,174,0.25); }
+    .chat-input-area {
+      padding: 14px 16px;
+      border-top: 1px solid var(--glass-border-light);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .chat-input {
+      flex: 1;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--glass-border-light);
+      border-radius: 50px;
+      padding: 10px 16px;
+      font-size: 13px;
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .chat-input:focus { border-color: var(--glass-border); }
+    .chat-input::placeholder { color: var(--text-muted); }
+    .chat-send {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, #00ffae, #00c97a);
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+    .chat-send:hover { transform: scale(1.1); box-shadow: var(--glow-sm); }
+    .chat-send svg { width: 16px; height: 16px; fill: #050816; }
+    @media (max-width: 480px) {
+      #ai-chat-window { width: calc(100vw - 32px); right: 16px; bottom: 100px; }
+      #ai-chat-btn { right: 88px; bottom: 24px; }
+    }
+
+    /* ─── TRUST BAR ─────────────────────────────────────────────────────── */
+    #trust-bar {
+      padding: 28px 0;
+      background: rgba(0,255,174,0.03);
+      border-top: 1px solid var(--glass-border-light);
+      border-bottom: 1px solid var(--glass-border-light);
+    }
+    .trust-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .trust-item .tick {
+      width: 22px; height: 22px;
+      background: linear-gradient(135deg, #00ffae, #00c97a);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #050816;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* ─── RESULTS SECTION ───────────────────────────────────────────────── */
+    #results { background: var(--bg-primary); }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .result-card {
+      text-align: center;
+      padding: 48px 32px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(0,255,174,0.05), rgba(0,229,255,0.02));
+      border: 1px solid var(--glass-border);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .result-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+    .result-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.4), var(--glow-sm); }
+    .result-num {
+      font-size: clamp(2.5rem, 5vw, 3.8rem);
+      font-weight: 900;
+      color: var(--accent);
+      text-shadow: 0 0 30px rgba(0,255,174,0.4);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .result-label {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .result-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+    /* ─── BEFORE / AFTER ────────────────────────────────────────────────── */
+    #before-after { background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%); }
+    .ba-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 0;
+      align-items: stretch;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .ba-col {
+      padding: 40px 36px;
+      border-radius: 20px;
+    }
+    .ba-col-before {
+      background: rgba(255,60,60,0.04);
+      border: 1px solid rgba(255,60,60,0.15);
+    }
+    .ba-col-after {
+      background: rgba(0,255,174,0.04);
+      border: 1px solid var(--glass-border);
+    }
+    .ba-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+    }
+    .ba-arrow {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, #00ffae, #00c97a);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: #050816;
+      font-weight: 900;
+      box-shadow: 0 0 30px rgba(0,255,174,0.4);
+      flex-shrink: 0;
+    }
+    .ba-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .ba-col-before .ba-title { color: #ff5555; }
+    .ba-col-after .ba-title { color: var(--accent); }
+    .ba-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+    .ba-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; color: var(--text-secondary); font-weight: 500; }
+    .ba-list li .bi { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+    @media (max-width: 700px) {
+      .ba-grid { grid-template-columns: 1fr; }
+      .ba-divider { padding: 16px 0; }
+      .ba-arrow { transform: rotate(90deg); }
+    }
+
+    /* ─── SOCIAL PROOF BAR ──────────────────────────────────────────────── */
+    #social-proof {
+      padding: 60px 0;
+      background: var(--bg-primary);
+      text-align: center;
+    }
+    .social-proof-text {
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      color: var(--text-secondary);
+      font-weight: 500;
+      max-width: 700px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+    .social-proof-text strong { color: var(--text-primary); }
+    .industry-tags { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .industry-tag {
+      padding: 8px 20px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border-light);
+      border-radius: 50px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* ─── VALUE STATEMENT ───────────────────────────────────────────────── */
+    #value-statement {
+      padding: 80px 0;
+      background: linear-gradient(135deg, var(--bg-secondary), var(--bg-primary));
+      text-align: center;
+    }
+    .value-statement-text {
+      font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+      font-weight: 900;
+      line-height: 1.3;
+      max-width: 760px;
+      margin: 0 auto 24px;
+    }
+    .value-statement-sub {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* ─── FINAL CTA ─────────────────────────────────────────────────────── */
+    #final-cta {
+      padding: 100px 0;
+      background: var(--bg-secondary);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #final-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0,255,174,0.06), transparent);
+      pointer-events: none;
+    }
+    .final-cta-inner { position: relative; z-index: 1; }
+    .final-cta-title {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .final-cta-sub {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 540px;
+      margin: 0 auto 40px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 600px) {
+      .results-grid { grid-template-columns: 1fr; }
+      .trust-bar-inner { gap: 20px; }
+    }
+    @media (max-width: 900px) {
+      .results-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── UNIVERSAL MODAL ───────────────────────────────────────────────── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      backdrop-filter: blur(12px);
+      z-index: 3000;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-y: auto;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      width: 100%;
+      max-width: 760px;
+      max-height: 88vh;
+      overflow-y: auto;
+      position: relative;
+      scrollbar-width: thin;
+      scrollbar-color: var(--glass-border) transparent;
+      animation: modalIn 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes modalIn { from{opacity:0;transform:scale(0.92) translateY(20px)} to{opacity:1;transform:scale(1) translateY(0)} }
+    .modal-header {
+      padding: 32px 36px 24px;
+      border-bottom: 1px solid var(--glass-border-light);
+      position: sticky;
+      top: 0;
+      background: var(--bg-secondary);
+      z-index: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .modal-header-icon { font-size: 40px; margin-bottom: 12px; }
+    .modal-header-title { font-size: 1.8rem; font-weight: 800; line-height: 1.2; }
+    .modal-header-sub { font-size: 14px; color: var(--accent); font-weight: 600; margin-top: 6px; }
+    .modal-close {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--glass-border-light);
+      border-radius: 50%;
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-size: 18px;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+    .modal-close:hover { background: rgba(255,60,60,0.15); color: #ff5555; border-color: rgba(255,60,60,0.3); }
+    .modal-body { padding: 32px 36px 40px; }
+    .modal-section { margin-bottom: 32px; }
+    .modal-section:last-child { margin-bottom: 0; }
+    .modal-section-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .modal-section-title::after { content:''; flex:1; height:1px; background: var(--glass-border-light); }
+    .modal-text { font-size: 15px; color: var(--text-secondary); line-height: 1.8; }
+    .modal-steps { display: flex; flex-direction: column; gap: 14px; }
+    .modal-step {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 16px 20px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--glass-border-light);
+      border-radius: 14px;
+    }
+    .step-num {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, #00ffae, #00c97a);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 800; color: #050816;
+      flex-shrink: 0;
+    }
+    .step-content { flex: 1; }
+    .step-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .step-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+    .modal-highlight {
+      padding: 20px 24px;
+      background: linear-gradient(135deg, rgba(0,255,174,0.06), rgba(0,229,255,0.03));
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      font-size: 15px;
+      color: var(--text-primary);
+      line-height: 1.7;
+    }
+    .modal-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .modal-tag {
+      padding: 6px 14px;
+      background: var(--accent-dim);
+      border: 1px solid var(--glass-border);
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .modal-revenue {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .revenue-card {
+      text-align: center;
+      padding: 20px 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--glass-border-light);
+      border-radius: 14px;
+    }
+    .revenue-num { font-size: 1.6rem; font-weight: 900; color: var(--accent); }
+    .revenue-label { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+    .modal-cta { margin-top: 32px; text-align: center; }
+    @media (max-width: 600px) {
+      .modal-header, .modal-body { padding-left: 24px; padding-right: 24px; }
+      .modal-revenue { grid-template-columns: 1fr; }
+    }
+
+    /* ─── FREE STRATEGY SECTION ─────────────────────────────────────────── */
+    #strategy {
+      background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+      display: none;
+    }
+    #strategy.visible { display: block; }
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 48px;
+    }
+    .strategy-card {
+      padding: 32px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border-light);
+      border-radius: 20px;
+      transition: all 0.3s;
+    }
+    .strategy-card:hover { border-color: var(--glass-border); box-shadow: var(--glow-sm); }
+    .strategy-card-icon { font-size: 32px; margin-bottom: 14px; }
+    .strategy-card-title { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+    .strategy-card-text { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+    .strategy-process { display: flex; flex-direction: column; gap: 16px; margin: 40px 0; }
+    .process-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 24px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border-light);
+      border-radius: 18px;
+      transition: all 0.3s;
+    }
+    .process-step:hover { border-color: var(--glass-border); transform: translateX(6px); }
+    .process-num {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, #00ffae, #00c97a);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 800; color: #050816;
+      flex-shrink: 0;
+    }
+    .process-content { flex: 1; }
+    .process-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .process-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+    @media (max-width: 768px) { .strategy-grid { grid-template-columns: 1fr; } }
+
+    /* ─── INDUSTRIES SECTION ────────────────────────────────────────────── */
+    #industries { background: var(--bg-secondary); }
+    .industries-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .industry-card {
+      padding: 28px 24px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border-light);
+      border-radius: 18px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .industry-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .industry-card:hover { transform: translateY(-6px); border-color: var(--glass-border); box-shadow: 0 20px 50px rgba(0,0,0,0.4), var(--glow-sm); }
+    .industry-card:hover::before { opacity: 1; }
+    .industry-icon { font-size: 36px; margin-bottom: 12px; }
+    .industry-name { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .industry-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+    .industry-arrow { font-size: 18px; color: var(--accent); margin-top: 12px; opacity: 0; transition: opacity 0.3s; }
+    .industry-card:hover .industry-arrow { opacity: 1; }
+    @media (max-width: 900px) { .industries-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 500px) { .industries-grid { grid-template-columns: repeat(2,1fr); } }
+
+    /* ─── PRICING CALCULATOR ────────────────────────────────────────────── */
+    #calculator { background: var(--bg-primary); }
+    .calc-wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .calc-services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .calc-service {
+      padding: 20px;
+      background: var(--glass-bg);
+      border: 2px solid var(--glass-border-light);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.25s;
+      position: relative;
+    }
+    .calc-service.selected {
+      border-color: var(--accent);
+      background: rgba(0,255,174,0.06);
+      box-shadow: var(--glow-sm);
+    }
+    .calc-service-check {
+      position: absolute;
+      top: 12px; right: 12px;
+      width: 22px; height: 22px;
+      background: var(--glass-border-light);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px;
+      transition: all 0.25s;
+    }
+    .calc-service.selected .calc-service-check {
+      background: linear-gradient(135deg, #00ffae, #00c97a);
+      color: #050816;
+      font-weight: 800;
+    }
+    .calc-service-icon { font-size: 24px; margin-bottom: 8px; }
+    .calc-service-name { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .calc-service-price { font-size: 12px; color: var(--accent); font-weight: 600; }
+    .calc-result {
+      background: linear-gradient(135deg, rgba(0,255,174,0.06), rgba(0,229,255,0.03));
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 40px;
+      text-align: center;
+    }
+    .calc-result-label { font-size: 13px; color: var(--text-secondary); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
+    .calc-result-price {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 900;
+      color: var(--accent);
+      text-shadow: 0 0 30px rgba(0,255,174,0.4);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .calc-result-note { font-size: 13px; color: var(--text-muted); margin-bottom: 28px; }
+    .calc-selected-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 28px; min-height: 32px; }
+    @media (max-width: 700px) { .calc-services { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 400px) { .calc-services { grid-template-columns: 1fr; } }
+
+    /* ─── CLICKABLE CARDS ───────────────────────────────────────────────── */
+    .service-card { cursor: pointer; }
+    .service-card .click-hint {
+      font-size: 11px;
+      color: var(--accent);
+      opacity: 0;
+      margin-top: 12px;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .service-card:hover .click-hint { opacity: 1; }
+    .value-card { cursor: pointer; }
+    .value-card .click-hint {
+      font-size: 11px;
+      color: var(--accent);
+      opacity: 0;
+      margin-top: 12px;
+      transition: opacity 0.3s;
+    }
+    .value-card:hover .click-hint { opacity: 1; }
+  </style>
+<script src="./Influence Group _ AI Automation_files/l.js.download" async=""></script><link href="https://client.relay.crisp.chat/" rel="dns-prefetch" crossorigin=""><link href="https://client.crisp.chat/" rel="preconnect" crossorigin=""><script src="./Influence Group _ AI Automation_files/client_default_508c63f.js.download" type="module" async=""></script><link href="./Influence Group _ AI Automation_files/client_default_508c63f.css" type="text/css" rel="stylesheet"></head>
+<body>
+
+<!-- ═══ NAVBAR ═══════════════════════════════════════════════════════════ -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="https://merry-dodol-08ae47.netlify.app/#" class="nav-logo">
+      <div class="nav-logo-icon">
+        <img src="./Influence Group _ AI Automation_files/logo.png" alt="Expert Influence Group Logo">
+      </div>
+      <div class="nav-logo-text">
+        Expert Influence Group
+        <span>AI Automation Agency</span>
+      </div>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="https://merry-dodol-08ae47.netlify.app/#services">Services</a></li>
+      <li><a href="https://merry-dodol-08ae47.netlify.app/#pricing">Pricing</a></li>
+      <li><a href="https://merry-dodol-08ae47.netlify.app/#case-study">Results</a></li>
+      <li><a href="https://merry-dodol-08ae47.netlify.app/#booking">Book</a></li>
+      <li><a href="https://merry-dodol-08ae47.netlify.app/#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="https://merry-dodol-08ae47.netlify.app/#booking" class="btn btn-primary btn-sm">Book a Call</a>
+    </div>
+    <div class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <span class="mobile-close" id="mobileClose">✕</span>
+  <a href="https://merry-dodol-08ae47.netlify.app/#services" onclick="closeMobileMenu()">Services</a>
+  <a href="https://merry-dodol-08ae47.netlify.app/#case-study" onclick="closeMobileMenu()">Results</a>
+  <a href="https://merry-dodol-08ae47.netlify.app/#about" onclick="closeMobileMenu()">About</a>
+  <a href="https://merry-dodol-08ae47.netlify.app/#contact" onclick="closeMobileMenu()">Contact</a>
+  <a href="https://merry-dodol-08ae47.netlify.app/#booking" class="btn btn-primary" onclick="closeMobileMenu()">Book a Call</a>
+</div>
+
+<!-- ═══ HERO ══════════════════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <canvas id="particles-canvas" width="300" height="150"></canvas>
+  <div class="container hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      ✔ Limited client spots available this month
+    </div>
+    <h1 class="hero-title">
+      We Help Businesses Generate<br>
+      <span class="highlight">$10K–$100K/Month</span><br>
+      Using AI
+    </h1>
+    <p class="hero-sub">
+      Trusted by growing businesses to automate operations and increase revenue using AI systems.
+    </p>
+    <div class="hero-btns">
+      <a href="https://merry-dodol-08ae47.netlify.app/#booking" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+        Book a Call
+      </a>
+      <a href="https://merry-dodol-08ae47.netlify.app/#contact" class="btn btn-secondary" onclick="showStrategy(event)">Get Free Strategy</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num"><span class="counter" data-target="150">0</span>+</div>
+        <div class="stat-label">Clients Served</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><span class="counter" data-target="12">0</span>x</div>
+        <div class="stat-label">Average Revenue Increase</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><span class="counter" data-target="90">0</span>-Day</div>
+        <div class="stat-label">Typical Results Timeline</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">AI-Powered Systems</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FREE STRATEGY SECTION ════════════════════════════════════════════ -->
+<section id="strategy">
+  <div class="container">
+    <div class="text-center fade-up">
+      <div class="section-label">Your Free Strategy</div>
+      <h2 class="section-title">Here's What You'll Discover In Your <span class="accent">Free Strategy</span></h2>
+      <div class="glow-divider"></div>
+    </div>
+
+    <!-- What You'll Discover -->
+    <div class="strategy-grid fade-up" style="margin-bottom:48px;">
+      <div class="strategy-card">
+        <div class="strategy-card-icon">💰</div>
+        <div class="strategy-card-title">Hidden Revenue Opportunities in Your Business</div>
+        <div class="strategy-card-text">We identify the revenue that's already sitting in your business — leads you're missing, clients you're not following up with, and systems that could be generating income 24/7 but aren't.</div>
+      </div>
+      <div class="strategy-card">
+        <div class="strategy-card-icon">🔍</div>
+        <div class="strategy-card-title">Where You Are Losing Leads</div>
+        <div class="strategy-card-text">Most businesses lose 60–70% of potential clients due to slow response times, inconsistent follow-up, and no automated systems. We pinpoint exactly where your leads are disappearing and how to stop it.</div>
+      </div>
+      <div class="strategy-card">
+        <div class="strategy-card-icon">⚡</div>
+        <div class="strategy-card-title">What Can Be Automated Immediately</div>
+        <div class="strategy-card-text">In every business we audit, we find 5–10 processes that can be automated within 30 days. These quick wins alone typically save 20+ hours per week and generate immediate ROI.</div>
+      </div>
+      <div class="strategy-card">
+        <div class="strategy-card-icon">🗺️</div>
+        <div class="strategy-card-title">A Custom AI Growth Plan — Just for You</div>
+        <div class="strategy-card-text">You leave the call with a personalized roadmap: which AI systems to deploy, in what order, and exactly what results to expect. This plan alone is worth $2,000 — and it's yours free.</div>
+      </div>
+    </div>
+
+    <!-- Our Process -->
+    <div class="text-center fade-up" style="margin-bottom:32px;">
+      <div class="section-label">Our Process</div>
+      <h3 class="section-title" style="font-size:clamp(1.5rem,3vw,2.2rem);">How We Analyze Your Business</h3>
+    </div>
+    <div class="strategy-process fade-up">
+      <div class="process-step">
+        <div class="process-num">1</div>
+        <div class="process-content">
+          <div class="process-title">Business Audit</div>
+          <div class="process-desc">We analyze your current operations, revenue model, lead generation, and customer journey to understand exactly where you are today and what's blocking growth.</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-num">2</div>
+        <div class="process-content">
+          <div class="process-title">Problem Identification</div>
+          <div class="process-desc">We identify every bottleneck, revenue leak, and missed opportunity in your business — the manual tasks, the lost leads, the unscalable processes holding you back.</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-num">3</div>
+        <div class="process-content">
+          <div class="process-title">Opportunity Mapping</div>
+          <div class="process-desc">We map every AI opportunity ranked by ROI and ease of implementation — so you know exactly what to prioritize for the fastest, most impactful results.</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-num">4</div>
+        <div class="process-content">
+          <div class="process-title">AI System Implementation Plan</div>
+          <div class="process-desc">We deliver a step-by-step plan showing exactly which AI systems we'll build, the expected timeline, and the projected revenue impact — before you invest a single dollar.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center fade-up" style="margin-top:48px;">
+      <div class="modal-highlight" style="max-width:680px;margin:0 auto 36px;font-size:1.05rem;">
+        🎯 This call is <strong style="color:var(--accent)">100% free</strong>. No pitch. No pressure. Just pure value and a clear roadmap for your business growth.
+      </div>
+      <a href="https://merry-dodol-08ae47.netlify.app/#booking" class="btn btn-primary" style="font-size:16px;padding:16px 44px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+        Book Your Free Strategy Call
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TRUST BAR ══════════════════════════════════════════════════════════ -->
+<div id="trust-bar">
+  <div class="container">
+    <div class="trust-bar-inner">
+      <div class="trust-item"><span class="tick">✔</span> AI-Powered Systems</div>
+      <div class="trust-item"><span class="tick">✔</span> Revenue-Focused Approach</div>
+      <div class="trust-item"><span class="tick">✔</span> Built for Real Business Growth</div>
+      <div class="trust-item"><span class="tick">✔</span> Based in Brooklyn, New York</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SERVICES ══════════════════════════════════════════════════════════ -->
+<section id="services">
+  <div class="container">
+    <div class="text-center fade-up">
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">Our AI Solutions</h2>
+      <div class="glow-divider"></div>
+      <p class="section-sub">Comprehensive AI-powered services engineered to transform your business operations and drive measurable revenue growth.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-up fade-up-delay-1" onclick="openModal(&#39;service&#39;,&#39;automation&#39;)">
+        <div class="service-icon">⚡</div>
+        <div class="service-title">AI Automation</div>
+        <div class="service-desc">Automate workflows and eliminate repetitive tasks so your team focuses on what matters most.</div>
+        <div class="click-hint">→ See how it works</div>
+      </div>
+      <div class="service-card fade-up fade-up-delay-2" onclick="openModal(&#39;service&#39;,&#39;chatbot&#39;)">
+        <div class="service-icon">🤖</div>
+        <div class="service-title">AI Chatbots / AI Agents</div>
+        <div class="service-desc">24/7 intelligent assistants that convert visitors into customers around the clock.</div>
+        <div class="click-hint">→ See how it works</div>
+      </div>
+      <div class="service-card fade-up fade-up-delay-3" onclick="openModal(&#39;service&#39;,&#39;voice&#39;)">
+        <div class="service-icon">🎙️</div>
+        <div class="service-title">AI Voice Agents</div>
+        <div class="service-desc">AI that answers calls, qualifies leads, and books appointments — completely hands-free.</div>
+        <div class="click-hint">→ See how it works</div>
+      </div>
+      <div class="service-card fade-up fade-up-delay-1" onclick="openModal(&#39;service&#39;,&#39;marketing&#39;)">
+        <div class="service-icon">📣</div>
+        <div class="service-title">AI Marketing</div>
+        <div class="service-desc">AI-powered campaigns and content engines that drive consistent, scalable revenue.</div>
+        <div class="click-hint">→ See how it works</div>
+      </div>
+      <div class="service-card fade-up fade-up-delay-2" onclick="openModal(&#39;service&#39;,&#39;leadgen&#39;)">
+        <div class="service-icon">🎯</div>
+        <div class="service-title">AI Lead Generation</div>
+        <div class="service-desc">Automated outbound systems that deliver qualified leads to your pipeline every single day.</div>
+        <div class="click-hint">→ See how it works</div>
+      </div>
+      <div class="service-card fade-up fade-up-delay-3" onclick="openModal(&#39;service&#39;,&#39;consulting&#39;)">
+        <div class="service-icon">🧠</div>
+        <div class="service-title">AI Consulting</div>
+        <div class="service-desc">Strategic AI implementation roadmaps tailored to your unique business goals and growth stage.</div>
+        <div class="click-hint">→ See how it works</div>
+      </div>
+      <div class="service-card fade-up fade-up-delay-1" onclick="openModal(&#39;service&#39;,&#39;data&#39;)">
+        <div class="service-icon">📊</div>
+        <div class="service-title">AI Data &amp; Analytics</div>
+        <div class="service-desc">Predictive insights, real-time dashboards, and intelligent reporting that guides smarter decisions.</div>
+        <div class="click-hint">→ See how it works</div>
+      </div>
+      <div class="service-card fade-up fade-up-delay-2" onclick="openModal(&#39;service&#39;,&#39;security&#39;)">
+        <div class="service-icon">🔒</div>
+        <div class="service-title">AI Cybersecurity</div>
+        <div class="service-desc">AI-powered threat detection, anomaly monitoring, and automated security response systems.</div>
+        <div class="click-hint">→ See how it works</div>
+      </div>
+      <div class="service-card fade-up fade-up-delay-3" onclick="openModal(&#39;service&#39;,&#39;custom&#39;)">
+        <div class="service-icon">⚙️</div>
+        <div class="service-title">Custom AI Systems</div>
+        <div class="service-desc">Bespoke AI tools and systems built from the ground up to fit your exact business requirements.</div>
+        <div class="click-hint">→ See how it works</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INDUSTRIES ════════════════════════════════════════════════════════ -->
+<section id="industries">
+  <div class="container">
+    <div class="text-center fade-up">
+      <div class="section-label">We Serve Your Industry</div>
+      <h2 class="section-title">Built for Every <span class="accent">Business Type</span></h2>
+      <div class="glow-divider"></div>
+      <p class="section-sub">Click your industry to see exactly how AI transforms your specific business.</p>
+    </div>
+    <div class="industries-grid">
+      <div class="industry-card fade-up" onclick="openModal(&#39;industry&#39;,&#39;ecommerce&#39;)">
+        <div class="industry-icon">🛒</div>
+        <div class="industry-name">E-Commerce</div>
+        <div class="industry-desc">Automate orders, support &amp; marketing</div>
+        <div class="industry-arrow">→</div>
+      </div>
+      <div class="industry-card fade-up" onclick="openModal(&#39;industry&#39;,&#39;realestate&#39;)">
+        <div class="industry-icon">🏠</div>
+        <div class="industry-name">Real Estate</div>
+        <div class="industry-desc">AI lead capture &amp; follow-up</div>
+        <div class="industry-arrow">→</div>
+      </div>
+      <div class="industry-card fade-up" onclick="openModal(&#39;industry&#39;,&#39;healthcare&#39;)">
+        <div class="industry-icon">🏥</div>
+        <div class="industry-name">Healthcare</div>
+        <div class="industry-desc">Appointments &amp; patient automation</div>
+        <div class="industry-arrow">→</div>
+      </div>
+      <div class="industry-card fade-up" onclick="openModal(&#39;industry&#39;,&#39;consulting&#39;)">
+        <div class="industry-icon">💼</div>
+        <div class="industry-name">Consulting</div>
+        <div class="industry-desc">Scale without adding headcount</div>
+        <div class="industry-arrow">→</div>
+      </div>
+      <div class="industry-card fade-up" onclick="openModal(&#39;industry&#39;,&#39;finance&#39;)">
+        <div class="industry-icon">💰</div>
+        <div class="industry-name">Finance</div>
+        <div class="industry-desc">Automated reporting &amp; client care</div>
+        <div class="industry-arrow">→</div>
+      </div>
+      <div class="industry-card fade-up" onclick="openModal(&#39;industry&#39;,&#39;agencies&#39;)">
+        <div class="industry-icon">📱</div>
+        <div class="industry-name">Agencies</div>
+        <div class="industry-desc">Deliver more with AI leverage</div>
+        <div class="industry-arrow">→</div>
+      </div>
+      <div class="industry-card fade-up" onclick="openModal(&#39;industry&#39;,&#39;coaches&#39;)">
+        <div class="industry-icon">🎓</div>
+        <div class="industry-name">Coaches</div>
+        <div class="industry-desc">Scale programs &amp; enroll clients 24/7</div>
+        <div class="industry-arrow">→</div>
+      </div>
+      <div class="industry-card fade-up" onclick="openModal(&#39;industry&#39;,&#39;saas&#39;)">
+        <div class="industry-icon">💻</div>
+        <div class="industry-name">SaaS</div>
+        <div class="industry-desc">AI-powered growth &amp; retention</div>
+        <div class="industry-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRICING CALCULATOR ════════════════════════════════════════════════ -->
+<section id="calculator">
+  <div class="container">
+    <div class="text-center fade-up">
+      <div class="section-label">Custom Quote</div>
+      <h2 class="section-title">Build Your <span class="accent">AI Package</span></h2>
+      <div class="glow-divider"></div>
+      <p class="section-sub">Select the services you need and get an instant investment estimate.</p>
+    </div>
+    <div class="calc-wrapper fade-up">
+      <div class="calc-services">
+        <div class="calc-service" onclick="toggleService(this,&#39;AI Automation&#39;,800)">
+          <div class="calc-service-check">✓</div>
+          <div class="calc-service-icon">⚡</div>
+          <div class="calc-service-name">AI Automation</div>
+          <div class="calc-service-price">from $800</div>
+        </div>
+        <div class="calc-service" onclick="toggleService(this,&#39;AI Chatbot&#39;,600)">
+          <div class="calc-service-check">✓</div>
+          <div class="calc-service-icon">🤖</div>
+          <div class="calc-service-name">AI Chatbot</div>
+          <div class="calc-service-price">from $600</div>
+        </div>
+        <div class="calc-service" onclick="toggleService(this,&#39;AI Voice Agent&#39;,900)">
+          <div class="calc-service-check">✓</div>
+          <div class="calc-service-icon">🎙️</div>
+          <div class="calc-service-name">AI Voice Agent</div>
+          <div class="calc-service-price">from $900</div>
+        </div>
+        <div class="calc-service" onclick="toggleService(this,&#39;AI Marketing&#39;,700)">
+          <div class="calc-service-check">✓</div>
+          <div class="calc-service-icon">📣</div>
+          <div class="calc-service-name">AI Marketing</div>
+          <div class="calc-service-price">from $700</div>
+        </div>
+        <div class="calc-service" onclick="toggleService(this,&#39;AI Lead Gen&#39;,750)">
+          <div class="calc-service-check">✓</div>
+          <div class="calc-service-icon">🎯</div>
+          <div class="calc-service-name">AI Lead Gen</div>
+          <div class="calc-service-price">from $750</div>
+        </div>
+        <div class="calc-service" onclick="toggleService(this,&#39;AI Consulting&#39;,500)">
+          <div class="calc-service-check">✓</div>
+          <div class="calc-service-icon">🧠</div>
+          <div class="calc-service-name">AI Consulting</div>
+          <div class="calc-service-price">from $500</div>
+        </div>
+        <div class="calc-service" onclick="toggleService(this,&#39;AI Analytics&#39;,650)">
+          <div class="calc-service-check">✓</div>
+          <div class="calc-service-icon">📊</div>
+          <div class="calc-service-name">AI Analytics</div>
+          <div class="calc-service-price">from $650</div>
+        </div>
+        <div class="calc-service" onclick="toggleService(this,&#39;AI Cybersecurity&#39;,850)">
+          <div class="calc-service-check">✓</div>
+          <div class="calc-service-icon">🔒</div>
+          <div class="calc-service-name">AI Cybersecurity</div>
+          <div class="calc-service-price">from $850</div>
+        </div>
+        <div class="calc-service" onclick="toggleService(this,&#39;Custom AI System&#39;,1200)">
+          <div class="calc-service-check">✓</div>
+          <div class="calc-service-icon">⚙️</div>
+          <div class="calc-service-name">Custom AI System</div>
+          <div class="calc-service-price">from $1,200</div>
+        </div>
+      </div>
+      <div class="calc-result">
+        <div class="calc-result-label">Your Estimated Investment</div>
+        <div class="calc-result-price" id="calc-price">$0</div>
+        <div class="calc-result-note">Select services above to calculate your custom package</div>
+        <div class="calc-selected-list" id="calc-selected"></div>
+        <a href="https://merry-dodol-08ae47.netlify.app/#booking" class="btn btn-primary" id="calc-cta" style="display:none;margin:0 auto;">
+          Book a Call to Get Exact Pricing →
+        </a>
+        <p id="calc-empty" style="font-size:14px;color:var(--text-muted);">👆 Click services above to build your package</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VALUE SECTION ═════════════════════════════════════════════════════ -->
+<section id="value">
+  <div class="container">
+    <div class="text-center fade-up">
+      <div class="section-label">Why It Works</div>
+      <h2 class="section-title">Real Business Value</h2>
+      <div class="glow-divider"></div>
+      <p class="section-sub">Every system we build is designed with one objective — measurable, compounding business results.</p>
+    </div>
+    <div class="value-grid">
+      <div class="value-card fade-up fade-up-delay-1" onclick="openModal(&#39;value&#39;,&#39;efficiency&#39;)">
+        <div class="value-icon">⚡</div>
+        <div class="value-title">Increasing Efficiency</div>
+        <div class="value-desc">We eliminate manual bottlenecks using AI workflows, cutting operational costs by up to 70% while dramatically increasing output quality and speed.</div>
+        <div class="click-hint">→ See the profit impact</div>
+      </div>
+      <div class="value-card fade-up fade-up-delay-2" onclick="openModal(&#39;value&#39;,&#39;leads&#39;)">
+        <div class="value-icon">📈</div>
+        <div class="value-title">Generating More Leads</div>
+        <div class="value-desc">Our AI-powered outreach and lead gen systems run 24/7 to fill your pipeline with high-quality, conversion-ready prospects — without extra headcount.</div>
+        <div class="click-hint">→ See the profit impact</div>
+      </div>
+      <div class="value-card fade-up fade-up-delay-3" onclick="openModal(&#39;value&#39;,&#39;processes&#39;)">
+        <div class="value-icon">🔁</div>
+        <div class="value-title">Automating Business Processes</div>
+        <div class="value-desc">From follow-ups to onboarding to reporting — we automate your core operations so the business runs seamlessly, even while you sleep.</div>
+        <div class="click-hint">→ See the profit impact</div>
+      </div>
+      <div class="value-card fade-up fade-up-delay-4" onclick="openModal(&#39;value&#39;,&#39;scale&#39;)">
+        <div class="value-icon">🚀</div>
+        <div class="value-title">Scalable Growth Systems</div>
+        <div class="value-desc">We build infrastructure designed to grow with you — systems that scale from $10K months to $100K months without proportional cost increases.</div>
+        <div class="click-hint">→ See the profit impact</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CASE STUDY ════════════════════════════════════════════════════════ -->
+<section id="case-study">
+  <div class="container">
+    <div class="text-center fade-up">
+      <div class="section-label">Proof It Works</div>
+      <h2 class="section-title">Real Success Story</h2>
+      <div class="glow-divider"></div>
+    </div>
+    <div class="case-wrapper fade-up">
+      <div class="stars">★★★★★</div>
+      <h3 class="case-headline">Clients have scaled from <span class="accent">$2K/month</span> to <span class="accent">$25K/month</span> within 90 days using our systems.</h3>
+      <div class="case-cols">
+        <div class="case-col case-col-before">
+          <div class="case-col-title">❌ Before</div>
+          <ul class="case-list">
+            <li><span class="icon">🔴</span> Manual lead generation</li>
+            <li><span class="icon">🔴</span> 12-hour workdays</li>
+            <li><span class="icon">🔴</span> Inconsistent, unpredictable revenue</li>
+            <li><span class="icon">🔴</span> Limited scalability ceiling</li>
+          </ul>
+        </div>
+        <div class="case-col case-col-after">
+          <div class="case-col-title">✅ After</div>
+          <ul class="case-list">
+            <li><span class="icon">🟢</span> AI-powered automation running 24/7</li>
+            <li><span class="icon">🟢</span> Qualified leads arriving daily, automatically</li>
+            <li><span class="icon">🟢</span> Predictable, recurring revenue streams</li>
+            <li><span class="icon">🟢</span> Unlimited scalable growth potential</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ RESULTS ════════════════════════════════════════════════════════════ -->
+<section id="results">
+  <div class="container">
+    <div class="text-center fade-up">
+      <div class="section-label">By The Numbers</div>
+      <h2 class="section-title">Real Results, Real Numbers</h2>
+      <div class="glow-divider"></div>
+    </div>
+    <div class="results-grid">
+      <div class="result-card fade-up fade-up-delay-1">
+        <div class="result-num">$2M+</div>
+        <div class="result-label">Revenue Generated</div>
+        <div class="result-desc">Total revenue generated for our clients through AI-powered systems and automation.</div>
+      </div>
+      <div class="result-card fade-up fade-up-delay-2">
+        <div class="result-num">+427%</div>
+        <div class="result-label">Average Growth</div>
+        <div class="result-desc">Average business growth experienced by clients within the first 90 days of working with us.</div>
+      </div>
+      <div class="result-card fade-up fade-up-delay-3">
+        <div class="result-num">150+</div>
+        <div class="result-label">Clients Served</div>
+        <div class="result-desc">Businesses scaled using our AI systems and growth strategies.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BEFORE / AFTER ════════════════════════════════════════════════════ -->
+<section id="before-after">
+  <div class="container">
+    <div class="text-center fade-up">
+      <div class="section-label">The Transformation</div>
+      <h2 class="section-title">Before vs After <span class="accent">Working With Us</span></h2>
+      <div class="glow-divider"></div>
+    </div>
+    <div class="ba-grid fade-up">
+      <div class="ba-col ba-col-before">
+        <div class="ba-title">❌ Before</div>
+        <ul class="ba-list">
+          <li><span class="bi">🔴</span> Manual work consuming time and energy</li>
+          <li><span class="bi">🔴</span> Lost leads with no follow-up system</li>
+          <li><span class="bi">🔴</span> Slow, unpredictable growth</li>
+          <li><span class="bi">🔴</span> High operational costs</li>
+        </ul>
+      </div>
+      <div class="ba-divider">
+        <div class="ba-arrow">→</div>
+      </div>
+      <div class="ba-col ba-col-after">
+        <div class="ba-title">✅ After</div>
+        <ul class="ba-list">
+          <li><span class="bi">🟢</span> AI automation running 24/7</li>
+          <li><span class="bi">🟢</span> Consistent lead generation on autopilot</li>
+          <li><span class="bi">🟢</span> Scalable, predictable revenue growth</li>
+          <li><span class="bi">🟢</span> Lower operational costs</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SOCIAL PROOF ══════════════════════════════════════════════════════ -->
+<section id="social-proof">
+  <div class="container">
+    <div class="fade-up">
+      <p class="social-proof-text">"Working with businesses across multiple industries to <strong>improve efficiency and revenue</strong> — from e-commerce and real estate to healthcare, consulting, and beyond."</p>
+      <div class="industry-tags">
+        <span class="industry-tag">E-Commerce</span>
+        <span class="industry-tag">Real Estate</span>
+        <span class="industry-tag">Healthcare</span>
+        <span class="industry-tag">Consulting</span>
+        <span class="industry-tag">Finance</span>
+        <span class="industry-tag">Agencies</span>
+        <span class="industry-tag">Coaches</span>
+        <span class="industry-tag">SaaS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VALUE STATEMENT ═══════════════════════════════════════════════════ -->
+<section id="value-statement">
+  <div class="container">
+    <div class="fade-up">
+      <p class="value-statement-text">
+        "We don't sell AI.<br>
+        <span class="accent">We build systems that generate revenue.</span>"
+      </p>
+      <p class="value-statement-sub">Every system we build is engineered for one purpose — measurable, compounding business growth that you can see in your bank account.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT / FOUNDER ═══════════════════════════════════════════════════ -->
+<section id="about">
+  <div class="container">
+    <div class="founder-card glass-accent fade-up" style="max-width:680px;margin:0 auto;">
+      <div style="display:flex;align-items:center;gap:24px;margin-bottom:28px;flex-wrap:wrap;">
+        <img src="./Influence Group _ AI Automation_files/logo.png" alt="Expert Influence Group" style="width:90px;height:90px;object-fit:cover;border-radius:14px;box-shadow:0 0 30px rgba(0,255,174,0.25);flex-shrink:0;">
+        <div>
+          <div class="founder-name" style="font-size:1.8rem;margin-bottom:4px;">Rubens Fortuna</div>
+          <div class="founder-role">Founder &amp; CEO — Expert Influence Group</div>
+        </div>
+      </div>
+      <p class="founder-bio">Rubens Fortuna is the Founder &amp; CEO of Expert Influence Group, focused on building AI systems that drive real business growth.</p>
+      <p class="founder-bio" style="margin-top:12px;">Based in Brooklyn, New York, he helps companies automate operations, increase conversions, and scale faster using modern AI technologies.</p>
+      <div class="founder-tags" style="margin-top:24px;">
+        <span class="tag">AI Automation</span>
+        <span class="tag">Digital Growth</span>
+        <span class="tag">Business Scaling</span>
+        <span class="tag">Brooklyn, NY</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MAIN OFFER ═════════════════════════════════════════════════════════ -->
+<section id="offer">
+  <div class="container">
+    <div class="offer-wrapper fade-up">
+      <div class="section-label" style="margin-bottom:24px">The Opportunity</div>
+      <h2 class="offer-title">
+        We Build AI Systems That Generate Revenue —<br>
+        <span class="accent">Not Just Technology.</span>
+      </h2>
+      <p class="offer-sub">If you're not seeing measurable growth, you're leaving money on the table. We fix that.</p>
+      <a href="https://merry-dodol-08ae47.netlify.app/#contact" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"></path></svg>
+        Get Free Strategy Call
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRICING ═══════════════════════════════════════════════════════════ -->
+<section id="pricing">
+  <div class="container">
+    <div class="text-center fade-up">
+      <div class="section-label">Transparent Pricing</div>
+      <h2 class="section-title">Choose Your Growth Plan</h2>
+      <div class="glow-divider"></div>
+      <p class="section-sub">Pay securely with credit card, debit card, PayPal, or crypto. No hidden fees.</p>
+    </div>
+    <div class="pricing-grid">
+
+      <!-- STARTER -->
+      <div class="pricing-card fade-up fade-up-delay-1">
+        <div class="pricing-name">Starter</div>
+        <div class="pricing-price accent">$1,500<span>/project</span></div>
+        <p class="pricing-desc">Perfect for small businesses ready to start automating and generating leads with AI.</p>
+        <ul class="pricing-features">
+          <li><span class="check">✦</span> AI Chatbot Setup</li>
+          <li><span class="check">✦</span> Basic Workflow Automation</li>
+          <li><span class="check">✦</span> Lead Generation System</li>
+          <li><span class="check">✦</span> 30-Day Support</li>
+          <li><span class="check">✦</span> Strategy Call Included</li>
+        </ul>
+        <div class="payment-methods">
+          <a href="https://merry-dodol-08ae47.netlify.app/YOUR_STRIPE_STARTER_LINK" target="_blank" class="pay-btn pay-btn-stripe">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 8.898 0 6.539.982 5.024 2.905c-1.245 1.57-1.87 3.69-1.87 5.807 0 3.916 2.159 6.257 6.322 7.814 2.163.807 3.162 1.483 3.162 2.502 0 .977-.7 1.494-2.07 1.494-2.761 0-5.358-1.116-7.044-2.161l-.929 5.591C4.283 24.963 7.498 26 10.797 26c3.383 0 5.882-.981 7.381-2.847 1.22-1.521 1.838-3.56 1.838-5.87 0-4.194-2.155-6.49-6.04-8.133z"></path></svg>
+            Pay with Card (Stripe)
+          </a>
+          <div class="pay-divider">— or —</div>
+          <a href="https://paypal.me/expertinfluencegroup/1500" target="_blank" class="pay-btn pay-btn-paypal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.59 3.025-2.566 4.643-5.813 4.643h-2.19a.55.55 0 0 0-.543.465L10.93 19.1l-.309 1.96a.306.306 0 0 0 .302.352h2.15l.545-3.454.351-2.227h1.68c3.553 0 6.033-1.73 6.782-5.034.309-1.382.114-2.538-.609-3.78z"></path></svg>
+            Pay with PayPal
+          </a>
+          <div class="pay-divider">— or —</div>
+          <button class="pay-btn pay-btn-crypto" onclick="openCryptoModal(&#39;Starter — $1,500&#39;)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M23.638 14.904c-1.602 6.43-8.113 10.34-14.542 8.736C2.67 22.05-1.244 15.525.362 9.105 1.962 2.67 8.475-1.243 14.9.358c6.43 1.605 10.342 8.115 8.738 14.548v-.002zm-6.35-4.613c.24-1.59-.974-2.45-2.64-3.03l.54-2.153-1.315-.33-.525 2.107c-.345-.087-.705-.167-1.064-.25l.526-2.127-1.32-.33-.54 2.165c-.285-.067-.565-.132-.84-.2l-1.815-.45-.35 1.407s.975.225.955.236c.535.136.63.486.615.766l-1.477 5.92c-.075.166-.24.406-.614.314.015.02-.96-.24-.96-.24l-.66 1.51 1.71.426.93.242-.54 2.19 1.32.327.54-2.17c.36.1.705.19 1.05.273l-.51 2.154 1.32.33.545-2.19c2.24.427 3.93.257 4.64-1.774.57-1.637-.03-2.58-1.217-3.196.854-.193 1.5-.76 1.68-1.93h.01zm-3.01 4.22c-.404 1.64-3.157.75-4.05.53l.72-2.9c.896.23 3.757.67 3.33 2.37zm.41-4.24c-.37 1.49-2.662.735-3.405.55l.654-2.64c.744.18 3.137.524 2.75 2.084v.006z"></path></svg>
+            Pay with Crypto
+          </button>
+        </div>
+      </div>
+
+      <!-- GROWTH (FEATURED) -->
+      <div class="pricing-card featured fade-up fade-up-delay-2">
+        <div class="pricing-badge">Most Popular</div>
+        <div class="pricing-name">Growth</div>
+        <div class="pricing-price accent">$3,500<span>/project</span></div>
+        <p class="pricing-desc">For growing businesses that need full AI automation, lead gen, and marketing systems.</p>
+        <ul class="pricing-features">
+          <li><span class="check">✦</span> Everything in Starter</li>
+          <li><span class="check">✦</span> AI Voice Agent Setup</li>
+          <li><span class="check">✦</span> AI Marketing Campaigns</li>
+          <li><span class="check">✦</span> CRM Automation</li>
+          <li><span class="check">✦</span> Custom AI Dashboard</li>
+          <li><span class="check">✦</span> 60-Day Priority Support</li>
+          <li><span class="check">✦</span> Weekly Strategy Sessions</li>
+        </ul>
+        <div class="payment-methods">
+          <a href="https://merry-dodol-08ae47.netlify.app/YOUR_STRIPE_GROWTH_LINK" target="_blank" class="pay-btn pay-btn-stripe">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 8.898 0 6.539.982 5.024 2.905c-1.245 1.57-1.87 3.69-1.87 5.807 0 3.916 2.159 6.257 6.322 7.814 2.163.807 3.162 1.483 3.162 2.502 0 .977-.7 1.494-2.07 1.494-2.761 0-5.358-1.116-7.044-2.161l-.929 5.591C4.283 24.963 7.498 26 10.797 26c3.383 0 5.882-.981 7.381-2.847 1.22-1.521 1.838-3.56 1.838-5.87 0-4.194-2.155-6.49-6.04-8.133z"></path></svg>
+            Pay with Card (Stripe)
+          </a>
+          <div class="pay-divider">— or —</div>
+          <a href="https://paypal.me/expertinfluencegroup/3500" target="_blank" class="pay-btn pay-btn-paypal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.59 3.025-2.566 4.643-5.813 4.643h-2.19a.55.55 0 0 0-.543.465L10.93 19.1l-.309 1.96a.306.306 0 0 0 .302.352h2.15l.545-3.454.351-2.227h1.68c3.553 0 6.033-1.73 6.782-5.034.309-1.382.114-2.538-.609-3.78z"></path></svg>
+            Pay with PayPal
+          </a>
+          <div class="pay-divider">— or —</div>
+          <button class="pay-btn pay-btn-crypto" onclick="openCryptoModal(&#39;Growth — $3,500&#39;)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M23.638 14.904c-1.602 6.43-8.113 10.34-14.542 8.736C2.67 22.05-1.244 15.525.362 9.105 1.962 2.67 8.475-1.243 14.9.358c6.43 1.605 10.342 8.115 8.738 14.548v-.002zm-6.35-4.613c.24-1.59-.974-2.45-2.64-3.03l.54-2.153-1.315-.33-.525 2.107c-.345-.087-.705-.167-1.064-.25l.526-2.127-1.32-.33-.54 2.165c-.285-.067-.565-.132-.84-.2l-1.815-.45-.35 1.407s.975.225.955.236c.535.136.63.486.615.766l-1.477 5.92c-.075.166-.24.406-.614.314.015.02-.96-.24-.96-.24l-.66 1.51 1.71.426.93.242-.54 2.19 1.32.327.54-2.17c.36.1.705.19 1.05.273l-.51 2.154 1.32.33.545-2.19c2.24.427 3.93.257 4.64-1.774.57-1.637-.03-2.58-1.217-3.196.854-.193 1.5-.76 1.68-1.93h.01zm-3.01 4.22c-.404 1.64-3.157.75-4.05.53l.72-2.9c.896.23 3.757.67 3.33 2.37zm.41-4.24c-.37 1.49-2.662.735-3.405.55l.654-2.64c.744.18 3.137.524 2.75 2.084v.006z"></path></svg>
+            Pay with Crypto
+          </button>
+        </div>
+      </div>
+
+      <!-- ENTERPRISE -->
+      <div class="pricing-card fade-up fade-up-delay-3">
+        <div class="pricing-name">Enterprise</div>
+        <div class="pricing-price accent">$7,500<span>/project</span></div>
+        <p class="pricing-desc">Full-scale AI transformation for established businesses ready for exponential growth.</p>
+        <ul class="pricing-features">
+          <li><span class="check">✦</span> Everything in Growth</li>
+          <li><span class="check">✦</span> Custom AI Systems Built</li>
+          <li><span class="check">✦</span> AI Data &amp; Analytics Suite</li>
+          <li><span class="check">✦</span> AI Cybersecurity Layer</li>
+          <li><span class="check">✦</span> Full Business Automation</li>
+          <li><span class="check">✦</span> Dedicated AI Consultant</li>
+          <li><span class="check">✦</span> 90-Day White-Glove Support</li>
+        </ul>
+        <div class="payment-methods">
+          <a href="https://merry-dodol-08ae47.netlify.app/YOUR_STRIPE_ENTERPRISE_LINK" target="_blank" class="pay-btn pay-btn-stripe">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 8.898 0 6.539.982 5.024 2.905c-1.245 1.57-1.87 3.69-1.87 5.807 0 3.916 2.159 6.257 6.322 7.814 2.163.807 3.162 1.483 3.162 2.502 0 .977-.7 1.494-2.07 1.494-2.761 0-5.358-1.116-7.044-2.161l-.929 5.591C4.283 24.963 7.498 26 10.797 26c3.383 0 5.882-.981 7.381-2.847 1.22-1.521 1.838-3.56 1.838-5.87 0-4.194-2.155-6.49-6.04-8.133z"></path></svg>
+            Pay with Card (Stripe)
+          </a>
+          <div class="pay-divider">— or —</div>
+          <a href="https://paypal.me/expertinfluencegroup/7500" target="_blank" class="pay-btn pay-btn-paypal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.59 3.025-2.566 4.643-5.813 4.643h-2.19a.55.55 0 0 0-.543.465L10.93 19.1l-.309 1.96a.306.306 0 0 0 .302.352h2.15l.545-3.454.351-2.227h1.68c3.553 0 6.033-1.73 6.782-5.034.309-1.382.114-2.538-.609-3.78z"></path></svg>
+            Pay with PayPal
+          </a>
+          <div class="pay-divider">— or —</div>
+          <button class="pay-btn pay-btn-crypto" onclick="openCryptoModal(&#39;Enterprise — $7,500&#39;)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M23.638 14.904c-1.602 6.43-8.113 10.34-14.542 8.736C2.67 22.05-1.244 15.525.362 9.105 1.962 2.67 8.475-1.243 14.9.358c6.43 1.605 10.342 8.115 8.738 14.548v-.002zm-6.35-4.613c.24-1.59-.974-2.45-2.64-3.03l.54-2.153-1.315-.33-.525 2.107c-.345-.087-.705-.167-1.064-.25l.526-2.127-1.32-.33-.54 2.165c-.285-.067-.565-.132-.84-.2l-1.815-.45-.35 1.407s.975.225.955.236c.535.136.63.486.615.766l-1.477 5.92c-.075.166-.24.406-.614.314.015.02-.96-.24-.96-.24l-.66 1.51 1.71.426.93.242-.54 2.19 1.32.327.54-2.17c.36.1.705.19 1.05.273l-.51 2.154 1.32.33.545-2.19c2.24.427 3.93.257 4.64-1.774.57-1.637-.03-2.58-1.217-3.196.854-.193 1.5-.76 1.68-1.93h.01zm-3.01 4.22c-.404 1.64-3.157.75-4.05.53l.72-2.9c.896.23 3.757.67 3.33 2.37zm.41-4.24c-.37 1.49-2.662.735-3.405.55l.654-2.64c.744.18 3.137.524 2.75 2.084v.006z"></path></svg>
+            Pay with Crypto
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CRYPTO MODAL ══════════════════════════════════════════════════════ -->
+<div class="crypto-modal-overlay" id="cryptoModal">
+  <div class="crypto-modal">
+    <button class="modal-close-btn" onclick="closeCryptoModal()">✕</button>
+    <h3>💎 Pay with Crypto</h3>
+    <p id="crypto-plan-label">Send the exact amount for your plan to one of the addresses below. After payment, email us your transaction ID at <strong style="color:var(--accent)">pay@expertinfluencegroup.com</strong></p>
+    <div class="crypto-option">
+      <div class="crypto-label">₿ Bitcoin (BTC)</div>
+      <div class="crypto-address">
+        <code id="btc-addr">YOUR_BITCOIN_WALLET_ADDRESS</code>
+        <button class="copy-btn" onclick="copyAddr(&#39;btc-addr&#39;)">Copy</button>
+      </div>
+    </div>
+    <div class="crypto-option">
+      <div class="crypto-label">Ξ Ethereum (ETH)</div>
+      <div class="crypto-address">
+        <code id="eth-addr">YOUR_ETHEREUM_WALLET_ADDRESS</code>
+        <button class="copy-btn" onclick="copyAddr(&#39;eth-addr&#39;)">Copy</button>
+      </div>
+    </div>
+    <div class="crypto-option">
+      <div class="crypto-label">₮ USDT (TRC-20)</div>
+      <div class="crypto-address">
+        <code id="usdt-addr">YOUR_USDT_WALLET_ADDRESS</code>
+        <button class="copy-btn" onclick="copyAddr(&#39;usdt-addr&#39;)">Copy</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ BOOKING ════════════════════════════════════════════════════════════ -->
+<section id="booking">
+  <div class="container">
+    <div class="text-center fade-up booking-intro">
+      <div class="section-label">Schedule a Call</div>
+      <h2 class="section-title">Book Your Free Strategy Call</h2>
+      <div class="glow-divider"></div>
+      <p>Pick a time that works for you. We'll audit your business, identify AI opportunities, and give you a custom growth roadmap — completely free.</p>
+    </div>
+    <div class="booking-wrapper fade-up">
+      <div class="cal-embed-container" id="cal-container">
+        <!-- ─────────────────────────────────────────────────────────────────
+             SETUP: Replace YOUR_CAL_USERNAME below with your Cal.com username
+             Example: if your Cal.com link is https://cal.com/rubens/30min
+             then set calLink to "rubens/30min"
+        ──────────────────────────────────────────────────────────────────── -->
+        <div class="cal-placeholder" id="cal-setup-notice">
+          <div class="cal-placeholder-icon">📅</div>
+          <h3>Connect Your Cal.com Calendar</h3>
+          <p>To activate live booking, create a free Cal.com account and replace <strong>YOUR_CAL_USERNAME</strong> in the code with your actual username.</p>
+          <p style="margin-top:8px;">Your Cal.com booking link will look like:</p>
+          <code>https://cal.com/YOUR_USERNAME/30min</code>
+          <a href="https://cal.com/signup" target="_blank" class="btn btn-primary" style="margin-top:24px">
+            Create Free Cal.com Account →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FINAL CTA ══════════════════════════════════════════════════════════ -->
+<section id="final-cta">
+  <div class="container">
+    <div class="final-cta-inner fade-up">
+      <div class="section-label" style="margin-bottom:24px;">Ready to Scale?</div>
+      <h2 class="final-cta-title">
+        Let's Build a System That<br>
+        <span class="accent">Grows Your Business</span>
+      </h2>
+      <p class="final-cta-sub">Book a call and see exactly how AI can help you increase revenue and automate your operations. Free. No obligation.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href="https://merry-dodol-08ae47.netlify.app/#booking" class="btn btn-primary" style="font-size:16px;padding:16px 40px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+          Book a Call
+        </a>
+        <a href="https://wa.me/13479844012" target="_blank" class="btn btn-secondary" style="font-size:16px;padding:16px 40px;">
+          💬 WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ════════════════════════════════════════════════════════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="text-center fade-up">
+      <div class="section-label">Let's Talk</div>
+      <h2 class="section-title">Ready to Scale Your Business?</h2>
+      <div class="glow-divider"></div>
+    </div>
+    <div class="contact-wrapper fade-up">
+      <p class="contact-text">
+        Book a free strategy call with our team. We'll audit your current systems, identify AI opportunities, and give you a custom growth roadmap — no strings attached.
+      </p>
+      <a href="https://wa.me/13479844012" target="_blank" class="btn btn-primary" style="width:100%;justify-content:center;font-size:16px;">
+        📞 &nbsp;Book a Call Now
+      </a>
+      <div class="contact-details">
+        <div class="contact-detail">
+          <span class="icon">📍</span>
+          <span>32 Court Street, Brooklyn, NY 11201</span>
+        </div>
+        <div class="contact-detail">
+          <span class="icon">💬</span>
+          <span>WhatsApp: +1 (347) 984-4012</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═════════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="https://merry-dodol-08ae47.netlify.app/#" class="nav-logo" style="text-decoration:none">
+          <div class="nav-logo-icon">
+            <img src="./Influence Group _ AI Automation_files/logo.png" alt="Expert Influence Group Logo">
+          </div>
+          <div class="nav-logo-text">
+            Expert Influence Group
+            <span>AI Automation Agency</span>
+          </div>
+        </a>
+        <p>Transforming businesses with cutting-edge AI automation systems that generate real, measurable revenue growth.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="https://merry-dodol-08ae47.netlify.app/#services">Services</a></li>
+          <li><a href="https://merry-dodol-08ae47.netlify.app/#value">Value</a></li>
+          <li><a href="https://merry-dodol-08ae47.netlify.app/#case-study">Results</a></li>
+          <li><a href="https://merry-dodol-08ae47.netlify.app/#about">About</a></li>
+          <li><a href="https://merry-dodol-08ae47.netlify.app/#booking">Book a Call</a></li>
+          <li><a href="https://merry-dodol-08ae47.netlify.app/#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <div class="social-links" style="flex-wrap:wrap;gap:10px;margin-bottom:20px">
+          <a href="https://merry-dodol-08ae47.netlify.app/#" class="social-link" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+          </a>
+          <a href="https://merry-dodol-08ae47.netlify.app/#" class="social-link" aria-label="Twitter/X" title="Twitter (X)">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+          </a>
+          <a href="https://merry-dodol-08ae47.netlify.app/#" class="social-link" aria-label="Facebook" title="Facebook">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path></svg>
+          </a>
+          <a href="https://merry-dodol-08ae47.netlify.app/#" class="social-link" aria-label="TikTok" title="TikTok">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.54V6.78a4.85 4.85 0 01-1.02-.09z"></path></svg>
+          </a>
+        </div>
+        <p style="font-size:13px;color:var(--text-muted);line-height:1.6">📍 32 Court Street<br>Brooklyn, NY 11201</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Expert Influence Group. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ AI CHAT BUTTON ════════════════════════════════════════════════════ -->
+<button id="ai-chat-btn" aria-label="Open AI Chat" onclick="toggleChat()">
+  <div class="chat-notification" id="chat-notif" style="display: flex;">1</div>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.37 5.07L2 22l4.93-1.37A9.953 9.953 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"></path>
+    <circle cx="8.5" cy="10" r="1.2"></circle>
+    <circle cx="12" cy="10" r="1.2"></circle>
+    <circle cx="15.5" cy="10" r="1.2"></circle>
+    <path d="M8.5 10a1.2 1.2 0 100-2.4 1.2 1.2 0 000 2.4zm3.5 0a1.2 1.2 0 100-2.4 1.2 1.2 0 000 2.4zm3.5 0a1.2 1.2 0 100-2.4 1.2 1.2 0 000 2.4z"></path>
+  </svg>
+</button>
+
+<!-- AI CHAT WINDOW -->
+<div id="ai-chat-window">
+  <div class="chat-header">
+    <div class="chat-avatar">🧠</div>
+    <div class="chat-header-info">
+      <div class="chat-header-name">EIG Assistant</div>
+      <div class="chat-header-status"><span class="status-dot"></span> Online — AI Powered</div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chat-messages"></div>
+  <div class="chat-quick-replies" id="quick-replies">
+    <button class="quick-reply" onclick="sendQuick(&#39;What services do you offer?&#39;)">Services</button>
+    <button class="quick-reply" onclick="sendQuick(&#39;What are your prices?&#39;)">Pricing</button>
+    <button class="quick-reply" onclick="sendQuick(&#39;How do I book a call?&#39;)">Book a Call</button>
+    <button class="quick-reply" onclick="sendQuick(&#39;How does AI help my business?&#39;)">How it works</button>
+  </div>
+  <div class="chat-input-area">
+    <input type="text" class="chat-input" id="chat-input" placeholder="Ask me anything..." onkeydown="if(event.key===&#39;Enter&#39;) sendMessage()">
+    <button class="chat-send" onclick="sendMessage()">
+      <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ═══ WHATSAPP BUTTON ════════════════════════════════════════════════════ -->
+<a href="https://wa.me/13479844012" target="_blank" class="whatsapp-btn" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path>
+  </svg>
+</a>
+
+<!-- ═══ SCRIPTS ════════════════════════════════════════════════════════════ -->
+<script>
+  /* ── NAVBAR SCROLL ──────────────────────────────────────────────────── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  /* ── MOBILE MENU ────────────────────────────────────────────────────── */
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileClose = document.getElementById('mobileClose');
+  hamburger.addEventListener('click', () => mobileMenu.classList.add('active'));
+  mobileClose.addEventListener('click', closeMobileMenu);
+  function closeMobileMenu() { mobileMenu.classList.remove('active'); }
+
+  /* ── INTERSECTION OBSERVER (fade-up) ───────────────────────────────── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  /* ── COUNTER ANIMATION ──────────────────────────────────────────────── */
+  const counterEls = document.querySelectorAll('.counter');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = parseInt(el.dataset.target);
+        const duration = 1800;
+        const step = target / (duration / 16);
+        let current = 0;
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) { current = target; clearInterval(timer); }
+          el.textContent = Math.floor(current);
+        }, 16);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counterEls.forEach(el => counterObserver.observe(el));
+
+  /* ── PARTICLE SYSTEM ────────────────────────────────────────────────── */
+  (function() {
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let w, h, particles;
+
+    function resize() {
+      w = canvas.width = canvas.offsetWidth;
+      h = canvas.height = canvas.offsetHeight;
+    }
+
+    function createParticles() {
+      particles = [];
+      const count = Math.floor((w * h) / 18000);
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.8 + 0.3,
+          dx: (Math.random() - 0.5) * 0.4,
+          dy: (Math.random() - 0.5) * 0.4,
+          opacity: Math.random() * 0.6 + 0.1,
+          pulse: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      particles.forEach(p => {
+        p.pulse += 0.02;
+        p.x += p.dx;
+        p.y += p.dy;
+        if (p.x < 0) p.x = w;
+        if (p.x > w) p.x = 0;
+        if (p.y < 0) p.y = h;
+        if (p.y > h) p.y = 0;
+        const alpha = p.opacity * (0.7 + 0.3 * Math.sin(p.pulse));
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(0, 255, 174, ${alpha})`;
+        ctx.fill();
+      });
+
+      // Draw connections
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx*dx + dy*dy);
+          if (dist < 120) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(0, 255, 174, ${0.06 * (1 - dist/120)})`;
+            ctx.lineWidth = 0.5;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+
+    resize();
+    createParticles();
+    draw();
+    window.addEventListener('resize', () => { resize(); createParticles(); });
+  })();
+
+  /* ── SMOOTH SCROLL FOR ANCHOR LINKS ────────────────────────────────── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = 80;
+        window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+<!-- ═══ UNIVERSAL MODAL ══════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="universalModal" onclick="handleModalClick(event)">
+  <div class="modal-box" id="modalBox">
+    <div class="modal-header">
+      <div id="modal-header-content"></div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body-content"></div>
+  </div>
+</div>
+
+<!-- ═══ AI CHATBOT ENGINE ═════════════════════════════════════════════════ -->
+<script>
+/* ══════════════════════════════════════════════════════════
+   MODAL DATA
+══════════════════════════════════════════════════════════ */
+const MODAL_DATA = {
+  service: {
+    automation: {
+      icon:'⚡', title:'AI Automation', sub:'Eliminate manual work. Multiply output.',
+      what:"AI Automation replaces repetitive, time-consuming tasks with intelligent systems that run 24/7 without errors, delays, or sick days. Every manual process in your business is a candidate for automation.",
+      steps:[
+        {t:'Process Audit',d:'We map every manual task in your business — from data entry to email follow-ups to report generation.'},
+        {t:'Workflow Design',d:'We design intelligent automation flows using AI tools that trigger, execute, and self-correct based on real-time data.'},
+        {t:'Integration',d:'We connect your existing tools (CRM, email, calendar, Slack, etc.) into one unified automated system.'},
+        {t:'Testing & Launch',d:'Every workflow is tested rigorously before going live. We monitor the first 30 days to ensure perfect performance.'},
+      ],
+      hidden:"Most businesses automate only 10% of what's actually automatable. The hidden opportunity is in micro-tasks — the 2-5 minute jobs that happen 50x/day and drain 3-4 hours of productive time daily.",
+      usecases:['Automated client onboarding','Invoice & payment processing','Lead follow-up sequences','Report generation','Social media scheduling','Customer support tickets'],
+      revenue:[{n:'70%',l:'Cost Reduction'},{n:'3x',l:'Output Increase'},{n:'40h',l:'Saved Per Week'}],
+    },
+    chatbot: {
+      icon:'🤖', title:'AI Chatbots & Agents', sub:'Convert visitors into clients 24/7.',
+      what:"Our AI chatbots aren't basic FAQ bots. They're intelligent agents that understand context, remember conversation history, handle objections, and guide visitors toward booking or purchasing — at any hour, on any device.",
+      steps:[
+        {t:'Persona & Script Design',d:'We build a chatbot personality that matches your brand voice and knows your business inside-out.'},
+        {t:'Intent Mapping',d:'We train the AI on every possible visitor question, objection, and scenario specific to your business.'},
+        {t:'Lead Capture Integration',d:'Every conversation captures contact info and pushes qualified leads directly to your CRM or inbox.'},
+        {t:'Continuous Learning',d:'The chatbot improves automatically based on real conversations — getting smarter every week.'},
+      ],
+      hidden:"Most businesses lose 60-70% of website visitors because no one responds fast enough. Studies show 78% of buyers purchase from the company that responds first. A 24/7 AI chatbot ensures you always respond first.",
+      usecases:['Website lead qualification','Appointment booking','Product recommendation','FAQ handling','Abandoned cart recovery','Post-sale support'],
+      revenue:[{n:'3x',l:'Lead Conversion'},{n:'24/7',l:'Availability'},{n:'80%',l:'Support Automation'}],
+    },
+    voice: {
+      icon:'🎙️', title:'AI Voice Agents', sub:'Never miss a call. Never lose a lead.',
+      what:"AI Voice Agents answer every incoming call, qualify the caller, answer questions, and book appointments — sounding completely natural. They handle unlimited simultaneous calls with zero wait time.",
+      steps:[
+        {t:'Voice & Script Setup',d:'We program your AI agent with your business info, FAQs, pricing, and booking flow.'},
+        {t:'Call Routing Logic',d:'Simple calls are handled fully by AI. Complex situations are routed to a human with full context.'},
+        {t:'Calendar Integration',d:'The agent books appointments directly into your calendar, sends confirmations, and handles reschedules.'},
+        {t:'Analytics Dashboard',d:'Every call is logged, transcribed, and analyzed so you can see exactly what callers want.'},
+      ],
+      hidden:"The average business misses 27% of inbound calls — each one a potential client. At an average deal value of $1,500, missing 10 calls/week means $780,000 in lost annual revenue.",
+      usecases:['Inbound lead qualification','Appointment booking','After-hours answering','Order status updates','Service reminders','Outbound follow-up calls'],
+      revenue:[{n:'100%',l:'Calls Answered'},{n:'35%',l:'More Bookings'},{n:'$0',l:'Per Extra Staff'}],
+    },
+    marketing: {
+      icon:'📣', title:'AI Marketing', sub:'Campaigns that learn, optimize, and convert.',
+      what:"AI Marketing systems create, distribute, test, and optimize content and ad campaigns automatically. They analyze performance in real-time and shift budget to what's working — without you lifting a finger.",
+      steps:[
+        {t:'Audience Intelligence',d:'AI analyzes your best customers and finds more people exactly like them across all platforms.'},
+        {t:'Content Generation',d:'AI creates ad copy, social posts, email sequences, and landing pages tailored to each segment.'},
+        {t:'Multi-Channel Distribution',d:'Content is automatically published across email, social, Google, and Meta — perfectly timed.'},
+        {t:'Continuous Optimization',d:'AI monitors every metric and reallocates budget to top-performing campaigns in real-time.'},
+      ],
+      hidden:"Most businesses run the same ad creative for months. AI can test 50 variations simultaneously and find the winner in 72 hours — typically 3-5x better conversion than human-managed campaigns.",
+      usecases:['Automated email campaigns','Social media content','Google/Meta ad optimization','SEO content creation','Retargeting campaigns','Customer segmentation'],
+      revenue:[{n:'5x',l:'Ad ROI'},{n:'60%',l:'Less Ad Spend'},{n:'3x',l:'Email Open Rate'}],
+    },
+    leadgen: {
+      icon:'🎯', title:'AI Lead Generation', sub:'A pipeline that fills itself.',
+      what:"Our AI Lead Generation systems identify your ideal prospects, reach out automatically, qualify them, and deliver sales-ready leads to your inbox daily — without any manual outreach on your part.",
+      steps:[
+        {t:'Ideal Client Profile',d:'We define your perfect customer using data: industry, size, behavior, pain points, and buying signals.'},
+        {t:'Automated Prospecting',d:'AI scans the web, LinkedIn, and databases to build a targeted list of qualified prospects daily.'},
+        {t:'Multi-Touch Outreach',d:'Personalized email, LinkedIn, and SMS sequences are sent automatically with AI-written messaging.'},
+        {t:'Lead Scoring & Delivery',d:'Leads are scored by interest level and delivered to you only when they\'re ready to buy.'},
+      ],
+      hidden:"Most businesses rely on referrals and inbound — leaving 90% of their market untouched. AI outbound can reach 500 qualified prospects per week automatically, creating a predictable pipeline most businesses never had.",
+      usecases:['Cold email automation','LinkedIn outreach','Website visitor identification','Referral automation','Webinar/event lead gen','Re-engagement campaigns'],
+      revenue:[{n:'10x',l:'More Outreach'},{n:'500+',l:'Prospects/Week'},{n:'40%',l:'Lower Cost Per Lead'}],
+    },
+    consulting: {
+      icon:'🧠', title:'AI Consulting', sub:'Strategy first. Then execution.',
+      what:"AI Consulting gives you a senior AI strategist who maps your entire business, identifies every AI opportunity, prioritizes implementation by ROI, and guides you through the transformation without wasted time or money.",
+      steps:[
+        {t:'Business Deep Dive',d:'We analyze your operations, revenue model, team structure, and technology stack to find every opportunity.'},
+        {t:'AI Opportunity Map',d:'We identify and rank every automation and AI use case in your business by potential ROI and implementation effort.'},
+        {t:'Implementation Roadmap',d:'You receive a step-by-step 90-day plan showing exactly what to build, when, and the expected results.'},
+        {t:'Ongoing Advisory',d:'Monthly strategy sessions to track progress, adapt to results, and identify new opportunities as your business grows.'},
+      ],
+      hidden:"Most businesses implement AI randomly — buying tools that don't integrate. A proper AI strategy ensures every system works together, compounds over time, and delivers 10x ROI instead of wasted subscriptions.",
+      usecases:['AI readiness assessment','Technology stack audit','ROI modeling','Team AI training','Vendor selection','Implementation oversight'],
+      revenue:[{n:'10x',l:'ROI vs. No Strategy'},{n:'90-Day',l:'Clear Roadmap'},{n:'3x',l:'Faster Implementation'}],
+    },
+    data: {
+      icon:'📊', title:'AI Data & Analytics', sub:'Turn data into decisions that make money.',
+      what:"AI Data & Analytics transforms your raw business data into actionable intelligence. Predictive dashboards tell you what's coming before it happens, so you can make decisions that increase revenue and cut costs.",
+      steps:[
+        {t:'Data Audit & Cleanup',d:'We connect all your data sources and clean the data so AI can work with it accurately.'},
+        {t:'Dashboard Build',d:'Custom real-time dashboards showing the KPIs that actually matter for your business growth.'},
+        {t:'Predictive Modeling',d:'AI forecasts revenue, churn, demand, and customer behavior — weeks before it happens.'},
+        {t:'Automated Reporting',d:'Weekly and monthly reports are generated and sent automatically to you and your team.'},
+      ],
+      hidden:"Businesses using predictive analytics grow 2.9x faster than those that don't. Most businesses look at what happened last month — AI shows you what will happen next month and tells you exactly what to do about it.",
+      usecases:['Revenue forecasting','Churn prediction','Customer lifetime value','Inventory optimization','Sales performance tracking','Market trend analysis'],
+      revenue:[{n:'2.9x',l:'Faster Growth'},{n:'35%',l:'Better Decisions'},{n:'25%',l:'Cost Reduction'}],
+    },
+    security: {
+      icon:'🔒', title:'AI Cybersecurity', sub:'Protect your business before threats strike.',
+      what:"AI Cybersecurity monitors your systems 24/7, detects threats in real-time, and responds automatically — often stopping attacks in milliseconds before any damage occurs. It adapts to new threats continuously.",
+      steps:[
+        {t:'Security Audit',d:'We assess your current security posture, identify vulnerabilities, and map your attack surface.'},
+        {t:'AI Monitoring Setup',d:'We deploy AI-powered monitoring that watches all network traffic, user behavior, and system activity.'},
+        {t:'Threat Response Automation',d:'Suspicious activity triggers automatic responses — isolating threats before they spread.'},
+        {t:'Compliance & Reporting',d:'Automated compliance reports for GDPR, HIPAA, SOC2 and other regulations your business needs.'},
+      ],
+      hidden:"60% of small businesses that suffer a cyberattack close within 6 months. AI security costs $500-2,000/month — one prevented attack saves an average of $200,000 in recovery costs.",
+      usecases:['Real-time threat detection','Phishing prevention','Data breach prevention','Access control automation','Compliance monitoring','Employee security training AI'],
+      revenue:[{n:'$200K',l:'Avg. Attack Cost Prevented'},{n:'24/7',l:'Monitoring'},{n:'99.9%',l:'Threat Detection Rate'}],
+    },
+    custom: {
+      icon:'⚙️', title:'Custom AI Systems', sub:'If it doesn\'t exist, we build it.',
+      what:"Custom AI Systems are proprietary tools built specifically for your business — things no off-the-shelf software can do. These become competitive moats that competitors can't easily replicate.",
+      steps:[
+        {t:'Requirements Discovery',d:'We work with you to understand the exact problem, the ideal solution, and the metrics for success.'},
+        {t:'Architecture Design',d:'We design the AI architecture, data pipeline, and integration points before writing a single line of code.'},
+        {t:'Agile Development',d:'We build in sprints, delivering working functionality every 2 weeks with your feedback incorporated.'},
+        {t:'Deployment & Training',d:'We deploy, train your team, and provide ongoing support as the system evolves with your business.'},
+      ],
+      hidden:"The most valuable businesses in the world have proprietary systems their competitors can't copy. A custom AI tool built for your specific workflow can be the difference between a $1M business and a $10M business.",
+      usecases:['Proprietary pricing engines','Custom recommendation systems','Industry-specific AI models','Automated proposal generators','Intelligent intake systems','Internal knowledge base AI'],
+      revenue:[{n:'∞',l:'Competitive Advantage'},{n:'100%',l:'Custom Fit'},{n:'3–6 Mo',l:'Typical Build Time'}],
+    },
+  },
+  value: {
+    efficiency: {
+      icon:'⚡', title:'Increasing Efficiency', sub:'Do 10x the work with the same team.',
+      what:"Efficiency isn't about working harder — it's about eliminating everything that doesn't generate revenue. Our AI systems audit your workflows and automate the 70% of tasks that consume time but don't create value.",
+      impact:"A business spending 40 hours/week on manual tasks and paying $25/hour loses $52,000/year to work that AI can do for $300/month. That's a 17,000% ROI on automation in year one alone.",
+      transformation:["Before: Team spends 6 hours/day on admin and data entry","After: AI handles all admin, team focuses on revenue-generating work","Before: Reports take 3 hours to compile each week","After: Real-time dashboards update automatically","Before: Customer onboarding takes 2 weeks","After: AI automates onboarding to 48 hours"],
+      revenue:[{n:'70%',l:'Task Reduction'},{n:'$52K',l:'Avg. Annual Savings'},{n:'10x',l:'Output Increase'}],
+    },
+    leads: {
+      icon:'📈', title:'Generating More Leads', sub:'A pipeline that never stops filling.',
+      what:"Lead generation is the lifeblood of every business — and most businesses leave it to chance. Our AI systems create consistent, predictable lead flow by running outreach, nurture sequences, and conversion optimization 24/7.",
+      impact:"If your average client is worth $3,000 and your AI system generates 20 additional leads/month with a 20% close rate, that's 4 new clients = $12,000 additional monthly revenue from a $750/month investment.",
+      transformation:["Before: Relying on referrals and word of mouth","After: 500+ qualified prospects contacted every week automatically","Before: Leads go cold because follow-up is inconsistent","After: AI follows up 7 times over 30 days without you doing anything","Before: No idea where leads come from","After: Full attribution dashboard showing ROI of every channel"],
+      revenue:[{n:'500+',l:'Weekly Prospects'},{n:'7x',l:'More Follow-Up'},{n:'3x',l:'More Closed Deals'}],
+    },
+    processes: {
+      icon:'🔁', title:'Automating Business Processes', sub:'Your business runs itself.',
+      what:"Business process automation means your company operates at full capacity whether you're in the office, on vacation, or asleep. Every client interaction, internal workflow, and operational task runs on autopilot.",
+      impact:"Businesses that automate their core processes grow 3x faster because they can scale revenue without scaling headcount proportionally. A process that costs $50K/year in salaries can often be automated for $2,000/year.",
+      transformation:["Before: New clients require 8 manual steps to onboard","After: Full onboarding happens automatically in 48 hours","Before: Invoicing and payment follow-up is inconsistent","After: AI sends invoices, follows up, and reconciles payments automatically","Before: Customer support requires 3 staff members","After: AI handles 80% of support tickets instantly"],
+      revenue:[{n:'3x',l:'Growth Rate'},{n:'80%',l:'Support Automated'},{n:'$48K',l:'Avg. Annual Staff Savings'}],
+    },
+    scale: {
+      icon:'🚀', title:'Scalable Growth Systems', sub:'From $10K to $100K months.',
+      what:"Scalable systems mean your revenue can grow 10x without your costs growing 10x. We build the infrastructure — automated marketing, sales, operations, and delivery systems — that allows exponential growth.",
+      impact:"Most businesses plateau at $10-30K/month because manual processes create a ceiling. Removing that ceiling with AI systems is what allows businesses to go from $10K to $100K/month — the exact journey we create for our clients.",
+      transformation:["Before: Revenue is capped by your personal time and energy","After: Systems generate revenue around the clock without you","Before: Hiring is the only way to grow","After: AI handles the work of 5 employees at 1/10th the cost","Before: Growth feels inconsistent and stressful","After: Predictable, compounding monthly growth"],
+      revenue:[{n:'10x',l:'Revenue Potential'},{n:'1/10th',l:'Cost vs. Hiring'},{n:'90-Day',l:'Scale Timeline'}],
+    },
+  },
+  industry: {
+    ecommerce: {
+      icon:'🛒', title:'AI for E-Commerce', sub:'More sales, less overhead.',
+      problems:['High cart abandonment (70% industry average)','Manual customer support overwhelm','Inventory management guesswork','Low repeat purchase rates'],
+      solutions:['AI chatbot recovers abandoned carts automatically','24/7 AI support handles returns, FAQs, and order tracking','Predictive inventory management prevents stockouts','Personalized email sequences drive 3x repeat purchases'],
+      opportunity:'An e-commerce store doing $50K/month can realistically reach $150K/month within 90 days by implementing AI cart recovery (recovers 15-20% of abandoned carts), personalized recommendations (increases AOV by 30%), and automated re-engagement campaigns.',
+      revenue:[{n:'20%',l:'Cart Recovery'},{n:'30%',l:'Higher AOV'},{n:'3x',l:'Repeat Sales'}],
+    },
+    realestate: {
+      icon:'🏠', title:'AI for Real Estate', sub:'More listings, more closings.',
+      problems:['Leads go cold while you\'re showing properties','Manual follow-up misses the optimal contact window','Time wasted on unqualified leads','Inconsistent pipeline management'],
+      solutions:['AI responds to every lead within 60 seconds — any hour','Automated follow-up sequences run for 90 days per lead','AI pre-qualifies leads before you spend time on them','Pipeline dashboard shows exactly where every deal stands'],
+      opportunity:'The average real estate agent who implements AI follow-up increases their annual GCI by $80,000–$200,000 simply by never letting a lead go cold again.',
+      revenue:[{n:'60-sec',l:'Lead Response'},{n:'90-Day',l:'Auto Follow-Up'},{n:'$80K+',l:'Additional GCI'}],
+    },
+    healthcare: {
+      icon:'🏥', title:'AI for Healthcare', sub:'Better patient experience. Less admin.',
+      problems:['High no-show rates cost revenue','Administrative burden on clinical staff','After-hours patient inquiries go unanswered','Manual appointment reminders are inconsistent'],
+      solutions:['AI sends smart appointment reminders that reduce no-shows by 40%','Administrative tasks automated: intake forms, insurance verification, billing follow-up','24/7 AI answers patient questions and routes urgent cases','Automated post-visit follow-up improves patient outcomes and reviews'],
+      opportunity:'Healthcare practices that implement AI administration typically save 15-20 hours per week in staff time and see a 40% reduction in no-shows — which at $200/appointment is $8,000–$15,000 in recovered monthly revenue.',
+      revenue:[{n:'40%',l:'No-Show Reduction'},{n:'20h',l:'Admin Saved/Week'},{n:'$15K',l:'Recovered Revenue'}],
+    },
+    consulting: {
+      icon:'💼', title:'AI for Consultants', sub:'Scale your expertise without your time.',
+      problems:['Revenue capped by billable hours','Lead generation is inconsistent','Client deliverables take too long','Knowledge doesn\'t scale beyond you personally'],
+      solutions:['AI automates lead generation and qualification while you focus on delivery','Automated proposal generation cuts sales cycle from days to hours','AI research tools cut project delivery time by 50%','Knowledge base AI allows you to scale insights without your direct involvement'],
+      opportunity:'A consultant billing $10K/month who implements AI can realistically scale to $30-50K/month within 6 months by reducing delivery time, automating sales, and taking on more clients without working more hours.',
+      revenue:[{n:'3-5x',l:'Revenue Potential'},{n:'50%',l:'Faster Delivery'},{n:'0',l:'Extra Hours Needed'}],
+    },
+    finance: {
+      icon:'💰', title:'AI for Finance', sub:'Intelligent reporting. Automated compliance.',
+      problems:['Manual reporting takes days every month','Client communication is inconsistent','Compliance tracking is error-prone','Lead generation is underdeveloped'],
+      solutions:['Automated financial reporting delivered in real-time','AI client communication keeps every client informed proactively','Compliance monitoring and alerts prevent costly violations','AI-powered referral and outreach systems generate consistent new clients'],
+      opportunity:'Financial advisors and firms that automate client reporting and communication see a 40% increase in client retention and spend 60% less time on administrative tasks — freeing up time to serve more clients.',
+      revenue:[{n:'40%',l:'Better Retention'},{n:'60%',l:'Less Admin Time'},{n:'3x',l:'Capacity Increase'}],
+    },
+    agencies: {
+      icon:'📱', title:'AI for Agencies', sub:'Deliver more. Hire less.',
+      problems:['Client work quality depends on individual team members','High delivery costs compress margins','Lead generation takes time away from delivery','Scaling requires expensive hires'],
+      solutions:['AI tools standardize delivery quality across all team members','Automated content creation, reporting, and campaign management cut delivery costs by 50%','Automated outreach fills your pipeline without any sales effort','AI allows you to scale revenue without proportionally scaling headcount'],
+      opportunity:'An agency doing $30K/month in revenue can grow to $100K/month by automating delivery, reducing costs, and systematizing client acquisition — all without adding staff.',
+      revenue:[{n:'50%',l:'Delivery Cost Cut'},{n:'3x',l:'Client Capacity'},{n:'80%',l:'Profit Margin Growth'}],
+    },
+    coaches: {
+      icon:'🎓', title:'AI for Coaches', sub:'More students. More impact. More revenue.',
+      problems:['Limited by how many clients you can personally serve','Content creation is time-consuming','Lead nurturing falls through the cracks','Revenue stops when you stop working'],
+      solutions:['AI chatbot handles discovery calls, qualification, and enrollment 24/7','Content repurposing AI turns one piece of content into 20 formats automatically','Automated email sequences nurture leads for 6+ months without your attention','Digital product delivery and AI support scales beyond your personal capacity'],
+      opportunity:'A coach earning $10K/month who implements AI systems can build a $50K+/month business within 12 months by automating enrollment, scaling delivery through digital products, and running evergreen marketing 24/7.',
+      revenue:[{n:'5x',l:'Revenue Potential'},{n:'24/7',l:'Automated Enrollment'},{n:'80%',l:'Less Manual Work'}],
+    },
+    saas: {
+      icon:'💻', title:'AI for SaaS', sub:'Reduce churn. Accelerate growth.',
+      problems:['High churn destroys growth momentum','Manual onboarding leads to poor activation','Customer support is expensive to scale','Product-led growth requires sophisticated automation'],
+      solutions:['AI churn prediction identifies at-risk users 30 days before they cancel','Automated onboarding sequences improve activation rates by 60%','AI support handles 80% of tickets instantly, reducing support costs dramatically','Behavioral automation triggers the right message at the right moment in the user journey'],
+      opportunity:'A SaaS doing $50K MRR that reduces churn from 5% to 2% using AI adds $18,000 in additional monthly revenue without acquiring a single new customer.',
+      revenue:[{n:'60%',l:'Better Activation'},{n:'3x',l:'Churn Reduction'},{n:'$18K',l:'MRR Recovery'}],
+    },
+  },
+};
+
+/* ══════════════════════════════════════════════════════════
+   MODAL SYSTEM
+══════════════════════════════════════════════════════════ */
+function openModal(type, key) {
+  const d = MODAL_DATA[type][key];
+  if (!d) return;
+  const header = document.getElementById('modal-header-content');
+  header.innerHTML = `<div><div class="modal-header-icon">${d.icon}</div><div class="modal-header-title">${d.title}</div><div class="modal-header-sub">${d.sub}</div></div>`;
+
+  let body = '';
+
+  if (type === 'service') {
+    body += `<div class="modal-section"><div class="modal-section-title">What It Is</div><p class="modal-text">${d.what}</p></div>`;
+    body += `<div class="modal-section"><div class="modal-section-title">How It Works</div><div class="modal-steps">`;
+    d.steps.forEach((s,i)=> body += `<div class="modal-step"><div class="step-num">${i+1}</div><div class="step-content"><div class="step-title">${s.t}</div><div class="step-desc">${s.d}</div></div></div>`);
+    body += `</div></div>`;
+    body += `<div class="modal-section"><div class="modal-section-title">Hidden Opportunity Most Businesses Miss</div><div class="modal-highlight">💡 ${d.hidden}</div></div>`;
+    body += `<div class="modal-section"><div class="modal-section-title">Real-World Use Cases</div><div class="modal-tags">`;
+    d.usecases.forEach(u => body += `<span class="modal-tag">${u}</span>`);
+    body += `</div></div>`;
+    body += `<div class="modal-section"><div class="modal-section-title">Revenue Impact</div><div class="modal-revenue">`;
+    d.revenue.forEach(r => body += `<div class="revenue-card"><div class="revenue-num">${r.n}</div><div class="revenue-label">${r.l}</div></div>`);
+    body += `</div></div>`;
+  }
+
+  if (type === 'value') {
+    body += `<div class="modal-section"><div class="modal-section-title">What This Means For Your Business</div><p class="modal-text">${d.what}</p></div>`;
+    body += `<div class="modal-section"><div class="modal-section-title">Profit Impact</div><div class="modal-highlight">💰 ${d.impact}</div></div>`;
+    body += `<div class="modal-section"><div class="modal-section-title">The Transformation</div><div class="modal-steps">`;
+    d.transformation.forEach(t => body += `<div class="modal-step"><div class="step-num">→</div><div class="step-content"><div class="step-desc">${t}</div></div></div>`);
+    body += `</div></div>`;
+    body += `<div class="modal-section"><div class="modal-section-title">Revenue Impact</div><div class="modal-revenue">`;
+    d.revenue.forEach(r => body += `<div class="revenue-card"><div class="revenue-num">${r.n}</div><div class="revenue-label">${r.l}</div></div>`);
+    body += `</div></div>`;
+  }
+
+  if (type === 'industry') {
+    body += `<div class="modal-section"><div class="modal-section-title">Industry Problems We Solve</div><div class="modal-steps">`;
+    d.problems.forEach(p => body += `<div class="modal-step"><div class="step-num">❌</div><div class="step-content"><div class="step-desc">${p}</div></div></div>`);
+    body += `</div></div>`;
+    body += `<div class="modal-section"><div class="modal-section-title">AI Solutions We Deploy</div><div class="modal-steps">`;
+    d.solutions.forEach(s => body += `<div class="modal-step"><div class="step-num">✅</div><div class="step-content"><div class="step-desc">${s}</div></div></div>`);
+    body += `</div></div>`;
+    body += `<div class="modal-section"><div class="modal-section-title">Revenue Opportunity</div><div class="modal-highlight">🚀 ${d.opportunity}</div></div>`;
+    body += `<div class="modal-section"><div class="modal-section-title">Impact Numbers</div><div class="modal-revenue">`;
+    d.revenue.forEach(r => body += `<div class="revenue-card"><div class="revenue-num">${r.n}</div><div class="revenue-label">${r.l}</div></div>`);
+    body += `</div></div>`;
+  }
+
+  body += `<div class="modal-cta"><a href="#booking" class="btn btn-primary" onclick="closeModal()" style="font-size:15px;">Book a Free Strategy Call →</a></div>`;
+  document.getElementById('modal-body-content').innerHTML = body;
+  document.getElementById('universalModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('universalModal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function handleModalClick(e) {
+  if (e.target === document.getElementById('universalModal')) closeModal();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* ══════════════════════════════════════════════════════════
+   FREE STRATEGY SECTION
+══════════════════════════════════════════════════════════ */
+function showStrategy(e) {
+  e.preventDefault();
+  const s = document.getElementById('strategy');
+  s.classList.add('visible');
+  setTimeout(() => s.scrollIntoView({behavior:'smooth', block:'start'}), 100);
+}
+
+/* ══════════════════════════════════════════════════════════
+   PRICING CALCULATOR
+══════════════════════════════════════════════════════════ */
+let calcTotal = 0;
+let calcServices = [];
+
+function toggleService(el, name, price) {
+  el.classList.toggle('selected');
+  if (el.classList.contains('selected')) {
+    calcTotal += price;
+    calcServices.push({name, price});
+  } else {
+    calcTotal -= price;
+    calcServices = calcServices.filter(s => s.name !== name);
+  }
+  updateCalc();
+}
+
+function updateCalc() {
+  const priceEl = document.getElementById('calc-price');
+  const ctaEl = document.getElementById('calc-cta');
+  const emptyEl = document.getElementById('calc-empty');
+  const selectedEl = document.getElementById('calc-selected');
+  const min = calcTotal;
+  const max = Math.round(calcTotal * 1.4);
+  priceEl.textContent = calcTotal > 0 ? `$${min.toLocaleString()} – $${max.toLocaleString()}` : '$0';
+  ctaEl.style.display = calcTotal > 0 ? 'inline-flex' : 'none';
+  emptyEl.style.display = calcTotal > 0 ? 'none' : 'block';
+  selectedEl.innerHTML = calcServices.map(s => `<span class="modal-tag">${s.name}</span>`).join('');
+}
+
+/* ══════════════════════════════════════════════════════════
+   ENHANCED AI CHATBOT
+══════════════════════════════════════════════════════════ */
+const KB = [
+  {k:['service','offer','do','provide','help','what can'],r:"We offer 9 AI-powered services:\n\n⚡ AI Automation — eliminate manual work\n🤖 AI Chatbots — convert visitors 24/7\n🎙️ AI Voice Agents — answer every call\n📣 AI Marketing — campaigns that scale\n🎯 AI Lead Generation — pipeline on autopilot\n🧠 AI Consulting — strategic roadmap\n📊 AI Data & Analytics — predictive insights\n🔒 AI Cybersecurity — 24/7 protection\n⚙️ Custom AI Systems — built for you\n\nWhich one sounds most relevant to your business right now?"},
+  {k:['price','cost','pricing','how much','invest','budget'],r:"Our investment ranges:\n\n💡 Starter Package — $1,500\nChatbot + automation + lead gen\n\n🚀 Growth Package — $3,500 ⭐ Most Popular\nFull AI system + voice + marketing\n\n🏆 Enterprise Package — $7,500\nComplete AI business transformation\n\nOr use our Pricing Calculator on the page to build a custom package.\n\nMost clients see a 3-10x ROI within 90 days. Would you like to know what ROI we'd expect for your specific situation?"},
+  {k:['roi','return','profit','worth','value','make money'],r:"Great question — let's make it concrete.\n\nIf your average client is worth $2,000:\n• AI generates 10 extra leads/month\n• You close 3 of them = $6,000 extra/month\n• Investment: $1,500 once\n\nThat's a 400% ROI in month one.\n\nMost of our clients recoup their full investment within 30-45 days. Want me to calculate the ROI for your specific business? Just tell me your average deal value."},
+  {k:['how long','time','fast','quick','timeline','result','when'],r:"Here's our typical timeline:\n\n📅 Day 1: Free strategy call & business audit\n📅 Days 2-3: Custom AI roadmap delivered\n📅 Week 1-2: Systems built and integrated\n📅 Day 14-30: First results start appearing\n📅 Month 2-3: Optimization and scaling\n\nOne of our clients went from $2K/month to $25K/month in exactly 90 days.\n\nWhat's your current monthly revenue? I can give you a realistic projection."},
+  {k:['automat','workflow','manual','task','process','repetitive'],r:"AI Automation is one of our most popular services — and for good reason.\n\nMost businesses we audit have 30+ hours/week of manual tasks that AI can eliminate:\n\n✦ Data entry and transfers\n✦ Email follow-ups and nurturing\n✦ Reporting and analytics\n✦ Client onboarding\n✦ Invoice processing\n\nAt $25/hour, 30 manual hours = $39,000/year in wasted cost. Our automation solution starts at $800.\n\nWhat manual tasks eat most of your team's time right now?"},
+  {k:['chatbot','bot','agent','website','visitor','chat'],r:"Our AI chatbots aren't basic FAQ bots — they're intelligent sales agents.\n\nThey:\n✦ Respond instantly (even at 3am)\n✦ Qualify leads before they talk to you\n✦ Handle objections with smart responses\n✦ Book appointments directly\n✦ Learn and improve every week\n\nStudies show 78% of buyers choose the company that responds first. A 24/7 AI chatbot ensures you always win.\n\nDo you currently have a chatbot on your website?"},
+  {k:['voice','call','phone','miss','answer','ring'],r:"Our AI Voice Agents are game-changers for businesses that rely on phone calls.\n\nThey:\n✦ Answer every call instantly (no hold time)\n✦ Sound completely natural\n✦ Qualify and book appointments\n✦ Handle unlimited calls simultaneously\n✦ Work 24/7 including holidays\n\nThe average business misses 27% of inbound calls. At $1,500 average deal value, missing 10 calls/week = $780K in lost annual revenue.\n\nHow many calls does your business receive daily?"},
+  {k:['lead','generate','prospect','pipeline','outreach','client'],r:"Our AI Lead Generation creates a pipeline that fills itself:\n\n✦ 500+ qualified prospects contacted weekly\n✦ Personalized AI-written outreach\n✦ Multi-touch follow-up (7 touchpoints automatically)\n✦ Lead scoring shows you who's ready to buy\n✦ Delivered to your inbox — you just close\n\nHow are you currently generating leads? I want to show you specifically what AI would change for your situation."},
+  {k:['marketing','campaign','ad','content','social','email','seo'],r:"AI Marketing runs your entire marketing engine on autopilot:\n\n📣 Email campaigns that write and send themselves\n📱 Social content created and scheduled automatically\n🎯 Ads that optimize themselves for maximum ROI\n📊 A/B testing 50 variations simultaneously\n🔄 Retargeting that brings back lost visitors\n\nClients typically see 5x ad ROI and 3x email open rates after implementing AI marketing.\n\nWhat's your biggest marketing challenge right now?"},
+  {k:['ecommerce','shopify','woocommerce','store','product','shop'],r:"For e-commerce businesses, AI is a revenue multiplier:\n\n🛒 Cart abandonment recovery (recover 15-20% of lost sales)\n💌 Personalized product recommendations (+30% AOV)\n🤖 24/7 AI customer support (handle returns, FAQs, tracking)\n📧 Automated re-engagement campaigns (3x repeat purchases)\n\nAn e-commerce store at $50K/month can realistically hit $150K/month within 90 days.\n\nWhat platform is your store on?"},
+  {k:['real estate','realtor','property','house','listing','agent'],r:"Real estate agents using AI never let a lead go cold:\n\n⚡ Respond to every lead within 60 seconds (24/7)\n📱 90-day automated follow-up sequences\n🎯 AI pre-qualifies leads before you spend time\n📊 Pipeline dashboard shows exactly where each deal stands\n\nAgents using AI follow-up see $80,000–$200,000 additional GCI per year — just from leads they would have lost.\n\nHow many leads are you currently generating monthly?"},
+  {k:['coach','coaching','course','program','student','client'],r:"For coaches and course creators, AI unlocks unlimited scale:\n\n🎓 24/7 AI enrollment conversations\n📱 Content repurposing (1 video → 20 pieces of content automatically)\n💌 6-month automated nurture sequences\n🤖 AI support for students (freeing your time completely)\n\nA coach earning $10K/month can build $50K+/month within 12 months with AI systems.\n\nHow do you currently get new coaching clients?"},
+  {k:['crypto','bitcoin','btc','ethereum','eth','usdt','payment'],r:"Yes, we accept crypto payments! 💎\n\nAccepted currencies:\n₿ Bitcoin (BTC)\nΞ Ethereum (ETH)\n₮ USDT (TRC-20)\n\nWe also accept all major credit/debit cards (Stripe) and PayPal. Check our Pricing section for all payment options."},
+  {k:['paypal','stripe','card','credit','debit','pay'],r:"We accept all major payment methods:\n\n💳 Credit & Debit Cards (Visa, Mastercard, Amex) via Stripe\n💙 PayPal\n💎 Crypto (BTC, ETH, USDT)\n\nAll payments are 100% secure. Check our Pricing section to see packages and pay directly."},
+  {k:['location','where','address','brooklyn','new york','ny'],r:"We're headquartered at:\n📍 32 Court Street, Brooklyn, NY 11201\n\nWe work with clients worldwide — 100% remotely via video calls and collaborative tools. Location is never a barrier."},
+  {k:['founder','rubens','ceo','who','team','about','experience'],r:"Expert Influence Group was founded by Rubens Fortuna — Founder & CEO.\n\nRubens holds a degree in Cybersecurity from the University of Montréal and has spent years building AI automation systems that generate real business revenue.\n\nWe've helped 150+ businesses grow using AI.\n\nWant to book a strategy call directly with Rubens?"},
+  {k:['guarantee','risk','refund','safe','trust'],r:"We stand behind our work 100%.\n\nEvery engagement starts with a FREE strategy call where we show you exactly what results to expect before you invest anything.\n\nWe only take on clients we're confident we can get results for. If we don't think AI will dramatically grow your business, we'll tell you honestly on the call.\n\nWant to start with that free strategy call?"},
+  {k:['competitor','compare','other','agency','alternative','better'],r:"Fair question. Here's how we're different:\n\n❌ Most agencies: sell you tools and leave you to figure it out\n✅ Us: build complete revenue-generating systems\n\n❌ Most agencies: charge retainers for minor tweaks\n✅ Us: deliver measurable ROI or we keep working\n\n❌ Most agencies: generic solutions for every client\n✅ Us: custom AI systems built for your specific business\n\nWe're not selling AI. We're selling business growth. Would you like to see case study results?"},
+  {k:['not sure','maybe','think about','later','consider','decide'],r:"That's completely understandable — this is a significant decision.\n\nHere's what I'd suggest: start with our FREE strategy call. Zero cost. Zero obligation.\n\nIn 30 minutes, we'll:\n✦ Audit your current systems\n✦ Identify your 3 biggest AI opportunities\n✦ Show you realistic revenue projections\n✦ Give you a custom roadmap to keep\n\nEven if you don't move forward, you'll leave with $2,000 worth of strategy insights. Would you like to book that call?"},
+  {k:['expensive','too much','afford','budget','cheap','discount'],r:"I understand — every dollar matters.\n\nLet's reframe it: if our Starter package at $1,500 generates you just 2 extra clients per month at $750 each, it pays for itself month one.\n\nMost businesses see 3-10x ROI within 30-90 days. The real question isn't 'can I afford this?' — it's 'how much am I losing every month without it?'\n\nWould you like me to walk you through a specific ROI calculation for your business?"},
+  {k:['hi','hello','hey','good morning','good afternoon','good evening','bonjour','hola'],r:"Hey! 👋 Welcome to Expert Influence Group!\n\nI'm your AI business advisor. I'm here to help you understand how AI can specifically grow your business.\n\nQuick question to get started: what type of business do you run? (e-commerce, real estate, coaching, agency, etc.)"},
+  {k:['thank','thanks','great','awesome','perfect','amazing','love'],r:"You're very welcome! 😊\n\nI'm glad this is helpful. Remember — all the insights I've shared today are just the tip of the iceberg. A 30-minute strategy call with Rubens would give you a complete, personalized AI growth plan for your specific business.\n\nShall I help you book that call? It's completely free."},
+  {k:['book','call','appointment','schedule','meeting','talk','consult','start'],r:"Excellent! Booking a call is the best next step. 📅\n\nHere's what to expect:\n\n✦ 30 minutes, completely free\n✦ We audit your business live on the call\n✦ You get 3 specific AI recommendations\n✦ We show you realistic revenue projections\n✦ Zero pressure, zero obligation\n\nClick the 'Book a Call' button at the top of the page, or WhatsApp us directly at +1 (347) 984-4012. We respond within 5 minutes!"},
+];
+
+function getReply(msg) {
+  const m = msg.toLowerCase();
+  for (const item of KB) {
+    if (item.k.some(k => m.includes(k))) return item.r;
+  }
+  return "That's a great point to explore further! 🤔\n\nTo give you the most accurate and valuable answer for your specific situation, I'd recommend a quick strategy call with Rubens.\n\nIn 30 minutes, you'll get:\n✦ A complete audit of your business\n✦ Specific AI recommendations for your situation\n✦ Realistic revenue projections\n✦ A roadmap to keep — regardless of what you decide\n\nIt's 100% free. Want to book it now?";
+}
+
+/* ── CHAT STATE ──────────────────────────────────────────────────────── */
+let chatOpen = false;
+let greeted = false;
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  const win = document.getElementById('ai-chat-window');
+  const notif = document.getElementById('chat-notif');
+  win.classList.toggle('open', chatOpen);
+  if (chatOpen) {
+    notif.style.display = 'none';
+    if (!greeted) {
+      greeted = true;
+      setTimeout(() => botTypeThen("Hey! 👋 I'm your AI business advisor from Expert Influence Group.\n\nI'm here to help you understand exactly how AI can grow YOUR specific business.\n\nTo give you the most relevant insights: what type of business do you run?"), 400);
+    }
+    setTimeout(() => document.getElementById('chat-input').focus(), 300);
+  }
+}
+
+function addMsg(text, type) {
+  const box = document.getElementById('chat-messages');
+  const msg = document.createElement('div');
+  msg.className = `chat-msg ${type}`;
+  const avatar = document.createElement('div');
+  avatar.className = 'msg-avatar';
+  avatar.textContent = type === 'bot' ? '🧠' : '👤';
+  const bubble = document.createElement('div');
+  bubble.className = 'msg-bubble';
+  bubble.style.whiteSpace = 'pre-line';
+  bubble.textContent = text;
+  msg.appendChild(avatar);
+  msg.appendChild(bubble);
+  box.appendChild(msg);
+  box.scrollTop = box.scrollHeight;
+}
+
+function botTypeThen(text) {
+  const box = document.getElementById('chat-messages');
+  const typing = document.createElement('div');
+  typing.className = 'chat-msg bot';
+  typing.id = 'typing-indicator';
+  typing.innerHTML = '<div class="msg-avatar">🧠</div><div class="msg-bubble"><div class="chat-typing"><span></span><span></span><span></span></div></div>';
+  box.appendChild(typing);
+  box.scrollTop = box.scrollHeight;
+  const delay = 800 + Math.min(text.length * 8, 1500);
+  setTimeout(() => {
+    const t = document.getElementById('typing-indicator');
+    if (t) t.remove();
+    addMsg(text, 'bot');
+  }, delay);
+}
+
+function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  addMsg(text, 'user');
+  document.getElementById('quick-replies').style.display = 'none';
+  setTimeout(() => botTypeThen(getReply(text)), 300);
+}
+
+function sendQuick(text) {
+  addMsg(text, 'user');
+  document.getElementById('quick-replies').style.display = 'none';
+  setTimeout(() => botTypeThen(getReply(text)), 300);
+}
+
+/* ── CRYPTO MODAL ────────────────────────────────────────────────────── */
+function openCryptoModal(plan) {
+  document.getElementById('crypto-plan-label').innerHTML = `Paying for: <strong style="color:var(--accent)">${plan}</strong><br><br>Send the exact amount to one of the addresses below. After payment, email your transaction ID to <strong style="color:var(--accent)">pay@expertinfluencegroup.com</strong>`;
+  document.getElementById('cryptoModal').classList.add('active');
+}
+function closeCryptoModal() {
+  document.getElementById('cryptoModal').classList.remove('active');
+}
+document.getElementById('cryptoModal').addEventListener('click', function(e) {
+  if (e.target === this) closeCryptoModal();
+});
+
+function copyAddr(id) {
+  const text = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.querySelector(`#${id}`).closest('.crypto-address').querySelector('.copy-btn');
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy', 2000);
+  });
+}
+
+/* ── AUTO-OPEN CHAT AFTER 10 SECONDS ─────────────────────────────────── */
+setTimeout(() => {
+  const notif = document.getElementById('chat-notif');
+  if (notif) notif.style.display = 'flex';
+}, 10000);
+</script>
+<!-- ═══ CAL.COM EMBED ═════════════════════════════════════════════════════ -->
+<script type="text/javascript">
+(function (C, A, L) {
+  let p = function (a, ar) { a.q.push(ar); };
+  let d = C.document;
+  C.Cal = C.Cal || function () {
+    let cal = C.Cal; let ar = arguments;
+    if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; }
+    if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; typeof namespace === "string" ? (cal.ns[namespace] = api) && p(api, ar) : p(cal, ar); return; }
+    p(cal, ar);
+  };
+})(window, "https://app.cal.com/embed/embed.js", "init");
+
+/* ── IMPORTANT: Replace "YOUR_CAL_USERNAME/30min" with your real Cal.com link ── */
+const CAL_LINK = "YOUR_CAL_USERNAME/30min";
+
+if (CAL_LINK !== "YOUR_CAL_USERNAME/30min") {
+  // Hide the setup notice and show real embed
+  const notice = document.getElementById("cal-setup-notice");
+  if (notice) notice.style.display = "none";
+
+  Cal("init", { origin: "https://cal.com" });
+  Cal("inline", {
+    elementOrSelector: "#cal-container",
+    calLink: CAL_LINK,
+    layout: "month_view"
+  });
+  Cal("ui", {
+    theme: "dark",
+    styles: { branding: { brandColor: "#00ffae" } },
+    hideEventTypeDetails: false,
+    layout: "month_view"
+  });
+}
+</script>
+
+<!-- ═══ CRISP AI CHATBOT ══════════════════════════════════════════════════ -->
+<!--
+  SETUP INSTRUCTIONS:
+  1. Go to https://crisp.chat and create a FREE account
+  2. Add your website → copy your Website ID
+  3. Replace YOUR_CRISP_WEBSITE_ID below with your actual ID
+  4. In Crisp dashboard → configure auto-messages & chatbot responses
+-->
+<script type="text/javascript">
+  window.$crisp = [];
+  window.CRISP_WEBSITE_ID = "YOUR_CRISP_WEBSITE_ID";
+  (function () {
+    var d = document;
+    var s = d.createElement("script");
+    s.src = "https://client.crisp.chat/l.js";
+    s.async = 1;
+    d.getElementsByTagName("head")[0].appendChild(s);
+  })();
+
+  // Only load Crisp if the ID has been configured
+  if (window.CRISP_WEBSITE_ID === "YOUR_CRISP_WEBSITE_ID") {
+    window.$crisp = null;
+  }
+</script>
+
+
+<div id="crisp-loader"></div></body></html>
